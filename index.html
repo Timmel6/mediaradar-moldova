@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaRadar Moldova</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1100px;margin:auto;padding:30px 18px}h1{font-size:32px;margin:0}small,p{color:#aab9cb}section,article{background:#192432;border:1px solid #324155;border-radius:14px;padding:20px;margin:16px 0}textarea,input,select{background:#101722;color:#fff;border:1px solid #40536b;border-radius:8px;padding:10px;width:100%;font:inherit}textarea{min-height:110px}button,a.btn{background:#79b8fa;color:#102033;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,a.secondary{background:#293b50;color:#e7edf5}button:disabled{opacity:.5}label{display:block;margin:10px 0}label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:20px}input[type=checkbox]{width:auto} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid article{margin:0} .muted{color:#aab9cb} .tag{color:#94c6ff;font-size:12px;text-transform:uppercase}a{color:#94c6ff} .actions{display:flex;gap:8px;flex-wrap:wrap} details{margin:12px 0} h2{font-size:19px} .warn{color:#ffd18a} </style><main><div class="tag">SOCIAL MEDIA MONITOR · MOLDOVA</div><h1>MediaRadar Moldova</h1><p>Поиск по открыто индексируемым публикациям Facebook в Молдове. Другие источники можно включить отдельно.</p><section><h2>Новый поиск</h2><label>Ключевые слова — один запрос на строку</label><textarea id="q" placeholder="тарифы на электроэнергию\nenergie electrică"></textarea><label>Или загрузите TXT / JSON (массив строк или объект queries)</label><input id="file" type="file" accept=".txt,.json"><div id="sources"></div><label class="inline"><input id="geo" type="checkbox" checked> Добавлять географические варианты Молдовы в ссылки и поиск YouTube</label><details><summary>Настройки поисковых API</summary><label>Ключ YouTube Data API (необязательно; хранится только в памяти вкладки)</label><input id="yt" type="password" autocomplete="off"><label>Адрес сервера Telegram, Facebook и TikTok</label><input id="tg" type="url" value="https://mediaradar-api.timofeymelentev1004.workers.dev/search"><p>Facebook и TikTok используют веб-индекс Tavily, а не внутренний поиск соцсетей.</p></details><div class="actions"><button id="run">Запустить поиск</button><button class="secondary" id="export" disabled>Скачать Excel</button><button class="secondary" id="clear">Очистить результаты</button></div><p id="status" role="status"></p></section><section><h2>Найденные публикации</h2><p id="index-note">Прямые ссылки на публикации. Facebook может запросить вход при открытии оригинала.</p><div id="results" class="grid"></div><details id="fallback"><summary>Дополнительные поисковые ссылки</summary><p>Ссылки открывают страницы поиска, а не сами публикации.</p><div id="links" class="grid"></div></details></section><section><h2>Добавить найденную публикацию вручную</h2><label>Соцсеть</label><select id="manualSource"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option></select><label>Ссылка</label><input id="manualUrl" type="url"><label>Название или текст</label><input id="manualTitle"><button id="add" style="margin-top:12px">Добавить</button><p id="manualStatus"></p></section></main><script>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1100px;margin:auto;padding:30px 18px}h1{font-size:32px;margin:0}small,p{color:#aab9cb}section,article{background:#192432;border:1px solid #324155;border-radius:14px;padding:20px;margin:16px 0}[hidden]{display:none!important}textarea,input,select{background:#101722;color:#fff;border:1px solid #40536b;border-radius:8px;padding:10px;width:100%;font:inherit}textarea{min-height:110px}button,a.btn{background:#79b8fa;color:#102033;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,a.secondary{background:#293b50;color:#e7edf5}button:disabled{opacity:.5}label{display:block;margin:10px 0}label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:20px}input[type=checkbox]{width:auto} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid article{margin:0} .muted{color:#aab9cb} .tag{color:#94c6ff;font-size:12px;text-transform:uppercase}a{color:#94c6ff} .actions{display:flex;gap:8px;flex-wrap:wrap} details{margin:12px 0} h2{font-size:19px} .warn{color:#ffd18a} </style><main><div class="tag">SOCIAL MEDIA MONITOR · MOLDOVA</div><h1>MediaRadar Moldova</h1><p>Поиск по открыто индексируемым публикациям Facebook в Молдове. Другие источники можно включить отдельно.</p><section><h2>Новый поиск</h2><label for="searchMode">Что ищем</label><select id="searchMode"><option value="auto">Авто: тезисы или ключевые слова</option><option value="theses">Тезисы целиком</option><option value="keywords">Ключевые слова</option></select><label for="q">Вставь тезисы целиком или запросы по одному на строку</label><textarea id="q" placeholder="Например: 1. Минкульт готовит договоры с приходами…"></textarea><label for="file">Или загрузите TXT / JSON</label><input id="file" type="file" accept=".txt,.json"><details id="queryPreview" hidden><summary>Поисковые запросы (<span id="queryCount"></span>)</summary><p>MediaRadar выделяет имена, места и события. Запросы можно поправить вручную.</p><label for="generatedQueries">Один запрос на строку</label><textarea id="generatedQueries" spellcheck="false"></textarea></details><div id="sources"></div><label class="inline"><input id="geo" type="checkbox" checked> Добавлять географические варианты Молдовы в ссылки и поиск YouTube</label><details><summary>Настройки поисковых API</summary><label>Ключ YouTube Data API (необязательно; хранится только в памяти вкладки)</label><input id="yt" type="password" autocomplete="off"><label>Адрес сервера Telegram, Facebook и TikTok</label><input id="tg" type="url" value="https://mediaradar-api.timofeymelentev1004.workers.dev/search"><p>Facebook и TikTok используют веб-индекс Tavily, а не внутренний поиск соцсетей.</p></details><div class="actions"><button id="run">Запустить поиск</button><button class="secondary" id="export" disabled>Скачать Excel</button><button class="secondary" id="clear">Очистить результаты</button></div><p id="status" role="status"></p></section><section><h2>Найденные публикации</h2><p id="index-note">Прямые ссылки на публикации. Facebook может запросить вход при открытии оригинала.</p><div id="results" class="grid"></div><details id="fallback"><summary>Дополнительные поисковые ссылки</summary><p>Ссылки открывают страницы поиска, а не сами публикации.</p><div id="links" class="grid"></div></details></section><section><h2>Добавить найденную публикацию вручную</h2><label>Соцсеть</label><select id="manualSource"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option></select><label>Ссылка</label><input id="manualUrl" type="url"><label>Название или текст</label><input id="manualTitle"><button id="add" style="margin-top:12px">Добавить</button><p id="manualStatus"></p></section></main><script>
 const $=id=>document.getElementById(id), platforms=['Facebook','TikTok','YouTube','Telegram'], domains={Facebook:'facebook.com',TikTok:'tiktok.com',YouTube:'youtube.com',Telegram:'t.me'};let results=[], unverified=[], facebookHits=new Map();try{results=JSON.parse(localStorage.getItem('mr-results')||'[]');$('q').value=localStorage.getItem('mr-query')||'';unverified=JSON.parse(localStorage.getItem('mr-unverified')||'[]').flatMap(r=>{if(!r||!safeUrl(r.url)||!validSource(r.url,r.source))return [];if(r.source!=='Facebook')return [r];const p=facebookPost(r.url);return p?[{...r,url:p.url}]:[]})}catch{};const cutoff=()=>Date.now()-86400000;const fresh=d=>Number.isFinite(Date.parse(d))&&Date.parse(d)>=cutoff()&&Date.parse(d)<=Date.now();function elem(tag,text,cls){const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e}function link(text,url){const a=elem('a',text,'btn secondary');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}function safeUrl(u){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)&&!x.username&&!x.password?x.href:null}catch{return null}}function validSource(u,s){try{let h=new URL(u).hostname.toLowerCase();return h===domains[s]||h.endsWith('.'+domains[s])||(s==='YouTube'&&h==='youtu.be')}catch{return false}}function save(){try{localStorage.setItem('mr-results',JSON.stringify(results));localStorage.setItem('mr-unverified',JSON.stringify(unverified));localStorage.setItem('mr-query',$('q').value)}catch{}}
 // Search providers sometimes append a publication timestamp to their excerpt.
 function withoutDateMetadata(text){
@@ -81,8 +81,151 @@ function facebookRelevance(item, query) {
   if (!hits.length || hits.length < Math.ceil(terms.length * 0.6)) return 0;
   return hits.length / terms.length * 6 + hits.filter(t => matches(title,t)).length / terms.length * 2;
 }
-function add(r){if(!safeUrl(r.url)||!validSource(r.url,r.source)||(!r.manual&&!fresh(r.publishedAt)))return false;if(!results.some(x=>x.url===r.url))results.push(r);return true}for(const p of platforms){let l=elem('label','','inline'),c=document.createElement('input');c.type='checkbox';c.checked=p==='Facebook';c.value=p;l.append(c,document.createTextNode(p));$('sources').append(l)}$('file').onchange=async()=>{try{let t=await $('file').files[0].text();if($('file').files[0].name.endsWith('.json')){let j=JSON.parse(t);t=(Array.isArray(j)?j:j.queries).map(x=>{if(typeof x!=='string')throw Error('Нужны строки');return x}).join('\n')}$('q').value=t;save()}catch(e){$('status').textContent='Ошибка файла: '+e.message}};function native(p,q){const x=encodeURIComponent(q);return {Facebook:'https://www.facebook.com/search/posts/?q='+x,TikTok:'https://www.tiktok.com/search?q='+x,YouTube:'https://www.youtube.com/results?search_query='+x,Telegram:'https://www.google.com/search?q='+encodeURIComponent('site:t.me/s/ '+q)+'&tbs=qdr:d'}[p]}function google(p,q){return 'https://www.google.com/search?q='+encodeURIComponent('site:'+domains[p]+' '+q)+'&tbs=qdr:d'}
-$('run').onclick=async()=>{let qs=[...new Set($('q').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))],ps=[...$('sources').querySelectorAll('input:checked')].map(x=>x.value);if(!qs.length||!ps.length){$('status').textContent='Введите запрос и выберите соцсети.';return}if(qs.some(q=>q.length>300)||qs.length>20){$('status').textContent='Не больше 20 запросов по 300 символов за запуск.';return}$('run').disabled=true;unverified=[];facebookHits=new Map();$('links').replaceChildren();$('fallback').open=false;let notes=[];let fbResponded=0;let geo=$('geo').checked;for(const p of ps)for(const q of qs){let a=elem('article'),g=geo?q+' (Молдова OR Moldova OR Кишинёв OR Chișinău OR Гагаузия OR Găgăuzia)':q;a.append(elem('div',p,'tag'),elem('h3',q),link('Поиск Google · фильтр индекса',google(p,g)),elem('p','Поиск на площадке','muted'),link('Открыть поиск',native(p,geo?q+' Moldova':q)));if(geo)a.append(elem('p',''),link('Русский вариант',native(p,q+' Молдова')));$('links').append(a)}save();$('status').textContent='Ищем публикации…';try{for(const p of ps){if(p==='YouTube'&&$('yt').value.trim()){for(const q of qs){let params=new URLSearchParams({part:'snippet',type:'video',maxResults:'25',order:'date',publishedAfter:new Date(cutoff()).toISOString(),q:geo?q+' Moldova|Молдова|Chișinău|Кишинёв|Găgăuzia|Гагаузия':q,key:$('yt').value.trim()});try{let res=await fetch('https://www.googleapis.com/youtube/v3/search?'+params);let j=await res.json();if(!res.ok)throw Error(j.error?.message||res.status);for(const i of j.items||[])add({source:p,title:i.snippet.title,text:i.snippet.description,url:'https://www.youtube.com/watch?v='+i.id.videoId,publishedAt:i.snippet.publishedAt});}catch(e){notes.push('YouTube: '+e.message);break}}}else if(['Telegram','Facebook','TikTok'].includes(p)&&$('tg').value.trim()){for(const q of qs){try{let u=new URL($('tg').value);if(u.protocol!=='https:')throw Error('Нужен HTTPS');u.searchParams.set('q',q);u.searchParams.set('source',p.toLowerCase());u.searchParams.set('since',new Date(cutoff()).toISOString());let r=await fetch(u,{signal:AbortSignal.timeout(22000)});if(!r.ok)throw Error(r.status===429?'лимит запросов':r.status);let j=await r.json();if(!Array.isArray(j))throw Error('неожиданный ответ сервера');if(p==='Facebook')fbResponded++;for(const i of j){if(!i||typeof i!=='object')continue;const item={...i,source:p};if(p==='Telegram'){add(item);continue}if(!safeUrl(item.url)||!validSource(item.url,p))continue;const path=new URL(item.url).pathname;if(p==='TikTok'&&!/\/video\/\d+/.test(path))continue;if(p==='Facebook'){const post=facebookPost(item.url);if(!post)continue;item.url=post.url;const relevance=facebookRelevance(item,q);if(!relevance)continue;const rank=relevance+Math.max(0,Math.min(1,Number(item.score)||0));if((facebookHits.get(post.key)?.rank??0)<rank)facebookHits.set(post.key,{item,rank});continue}if(!unverified.some(x=>x.url===item.url))unverified.push(item)}}catch(e){notes.push(p+': '+e.message);break}}}else notes.push(p+': только поисковые ссылки')}}finally{unverified=[...[...facebookHits.values()].sort((a,b)=>b.rank-a.rank).map(x=>x.item),...unverified];render();$('run').disabled=false;const summary=[];if(ps.includes('Facebook')){summary.push(!fbResponded?'Facebook: не удалось получить выдачу.':facebookHits.size?'Facebook: найдено '+facebookHits.size+' по запросу.':'Facebook: в веб-индексе не найдено подходящих прямых ссылок. Попробуй одну ключевую фразу на строку.');}if(ps.some(p=>p!=='Facebook'))summary.push('Показано публикаций: '+visiblePosts().length+'.');$('status').textContent=[...summary,...notes].join(' · ')}};
+function add(r){if(!safeUrl(r.url)||!validSource(r.url,r.source)||(!r.manual&&!fresh(r.publishedAt)))return false;if(!results.some(x=>x.url===r.url))results.push(r);return true}for(const p of platforms){let l=elem('label','','inline'),c=document.createElement('input');c.type='checkbox';c.checked=p==='Facebook';c.value=p;l.append(c,document.createTextNode(p));$('sources').append(l)}$('file').onchange=async()=>{try{let t=await $('file').files[0].text();if($('file').files[0].name.endsWith('.json')){let j=JSON.parse(t);t=(Array.isArray(j)?j:j.queries).map(x=>{if(typeof x!=='string')throw Error('Нужны строки');return x}).join('\n')}$('q').value=t;updateThesisPreview();save()}catch(e){$('status').textContent='Ошибка файла: '+e.message}};function native(p,q){const x=encodeURIComponent(q);return {Facebook:'https://www.facebook.com/search/posts/?q='+x,TikTok:'https://www.tiktok.com/search?q='+x,YouTube:'https://www.youtube.com/results?search_query='+x,Telegram:'https://www.google.com/search?q='+encodeURIComponent('site:t.me/s/ '+q)+'&tbs=qdr:d'}[p]}function google(p,q){return 'https://www.google.com/search?q='+encodeURIComponent('site:'+domains[p]+' '+q)+'&tbs=qdr:d'}
+
+const thesisTerms=[
+  [/(?:молдавск|кишиневск)[\p{L}-]*\s+митропол|mitropoli[\p{L}]+\s+(?:moldovei|chisinau)/iu,'Молдавская митрополия','Mitropolia Moldovei'],
+  [/бессарабск[\p{L}]*\s+митропол|mitropoli[\p{L}]+\s+basarabiei/iu,'Бессарабская митрополия','Mitropolia Basarabiei'],
+  [/высш[\p{L}]*\s+судебн[\p{L}]*\s+палат|curtea suprema de justitie|\bCSJ\b|\bВСП\b/iu,'Высшая судебная палата','CSJ'],
+  [/минкульт|министерств[\p{L}]*\s+культур|ministerul culturii/iu,'Минкульт','Ministerul Culturii'],
+  [/маркелл|marchel/iu,'Маркелл','Marchel'],
+  [/деренеу|dereneu/iu,'Деренеу','Dereneu'],
+  [/(?:упц|пцу)|biserica ortodoxa a ucrainei/iu,'УПЦ ПЦУ','Biserica Ortodoxă a Ucrainei'],
+  [/санду|sandu/iu,'Санду','Sandu'],
+  [/гагауз|gagauz/iu,'Гагаузия','Găgăuzia'],
+  [/комрат|comrat/iu,'Комрат','Comrat'],
+  [/кишин[её]в|chisinau/iu,'Кишинёв','Chișinău'],
+  [/приднестров|transnistr/iu,'Приднестровье','Transnistria'],
+  [/парламент|parlament/iu,'парламент','Parlament'],
+  [/нацбанк|национальн[\p{L}]*\s+банк|banca nationala/iu,'Нацбанк','Banca Națională'],
+  [/анрэ|ANRE/iu,'НАРЭ','ANRE']
+];
+const thesisActions=[
+  [/кадастр|cadastr/iu,'кадастр','cadastru'],
+  [/(?:аннулир|отмен)[^.!?\n]{0,60}(?:договор|контракт)|anular[^.!?\n]{0,45}contract|contract[^.!?\n]{0,30}anulat/iu,'отмена договоров','anularea contractelor'],
+  [/референдум|referendum|plebiscit/iu,'референдум','referendum'],
+  [/(?:общин|громад)[^.!?\n]{0,30}(?:перевел|перешл|переход)|trecerea comunitat/iu,'переход общин','trecerea parohiilor'],
+  [/договор[\p{L}]*\s+[^.!?\n]{0,24}приход|contract[^.!?\n]{0,32}parohi|методологи|metodologi/iu,'договоры приходы','contracte parohii'],
+  [/реставрац|restaur/iu,'реставрация храмов','restaurarea bisericilor'],
+  [/(?:смен[\p{L}]*|переход[\p{L}]*)\s+[^.!?\n]{0,25}(?:приход|юрисдикц)|schimbarea jurisdict|trecerea parohi/iu,'смена юрисдикции','schimbarea jurisdicției'],
+  [/священник|приход|preot|parohi/iu,'приходы','parohii'],
+  [/церк|храм|монастыр|biseric|manastir/iu,'церкви','biserici'],
+  [/тариф|tarif/iu,'тарифы','tarife'],
+  [/электроэнерг|energie electr/iu,'электроэнергия','energie electrică'],
+  [/газоснабж|природн[\p{L}]*\s+газ|gaze natural/iu,'природный газ','gaze naturale'],
+  [/выбор|alegeri/iu,'выборы','alegeri'],
+  [/бюджет|buget/iu,'бюджет','buget']
+];
+const thesisNormalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const thesisStop=new Set(('есть будет были была было быть этого этом этот эти этой тот такие такой могут можно надо нужно должна должны почему поэтому затем теперь уже кстати очень более менее почти всех многие некоторые какой либо одну одной своего своих свою всегда среди снова хотя всего только каждый которая которого которые поскольку таким также при для чтобы через между после перед против согласно вместе прямо заявил заявила заявил сообщила сообщил рассказал новый новая новые готовят подготовили готовится говорит именно вроде особенно приведет привести возможный который государства власти людей общество страна Республики Молдовы Молдове Молдова nostru cele care este sunt fost acest aceasta despre după pentru dintre unor unul și ori prin faptul aceea către aceasta moldova republica spune declarat sunt urmează vor poate acestui autoritățile').split(/\s+/).map(thesisNormalize));
+function thesisParts(text){
+  const clean=text.trim().replace(/\r\n?/g,'\n');
+  const blocks=clean.split(/(?:^|\n)\s*(?:\d{1,2}[.)]|[-•])\s*(?=[\p{L}])/u).map(s=>s.trim()).filter(Boolean);
+  if(blocks.length>1)return blocks.slice(0,12);
+  const paras=clean.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  if(paras.length>1)return paras.slice(0,12);
+  return (clean.match(/[^.!?]+(?:[.!?]+|$)/g)||[clean]).map(s=>s.trim()).filter(s=>s.length>14).slice(0,12);
+}
+function genericThesisQuery(part,stats){
+  const tokens=[...part.matchAll(/[\p{L}][\p{L}\p{M}-]{2,}|\d{4}/gu)];
+  const terms=tokens.filter(x=>!thesisStop.has(thesisNormalize(x[0])));
+  if(!terms.length)return '';
+  const top=terms.slice(0,12);
+  const year=(part.match(/\b(?:19|20)\d{2}\b/g)||[]).slice(0,2);
+  const named=top.filter(t=>t.index>1&&/^\p{Lu}/u.test(t[0]));
+  const weights=t=>((named.includes(t)?4:0)+(t.index<85?2:0)+Math.min(t[0].length,12)/12+(stats.get(thesisNormalize(t[0]))||0)*.35);
+  const seen=new Set();
+  const chosen=[...top].sort((a,b)=>weights(b)-weights(a)).filter(t=>{const key=thesisNormalize(t[0]);if(seen.has(key))return false;seen.add(key);return true;}).slice(0,4);
+  return [...chosen.sort((a,b)=>a.index-b.index).map(t=>t[0]),...year.filter(y=>!chosen.some(t=>t[0]===y))].slice(0,5).join(' ');
+}
+function thesisQueries(text){
+  const parts=thesisParts(text), stats=new Map();
+  for(const part of parts){
+    const terms=new Set((part.match(/[\p{L}]{4,}/gu)||[]).map(thesisNormalize));
+    for(const t of terms)stats.set(t,(stats.get(t)||0)+1);
+  }
+  const buckets=parts.map(part=>{
+    const plain=part.normalize('NFD').replace(/\p{M}/gu,'');
+    const anchors=thesisTerms.map(item=>({item,index:plain.search(item[0])})).filter(a=>a.index>=0);
+    const topics=thesisActions.map(item=>({item,index:plain.search(item[0])})).filter(a=>a.index>=0);
+    if(!anchors.length||!topics.length)return [genericThesisQuery(part,stats)];
+    // Prefer the first subject and the most specific nearby event, not conclusions later in the paragraph.
+    anchors.sort((a,b)=>a.index-b.index);
+    const focus=anchors.find(a=>a.index<180 && /(?:маркелл|деренеу|упц|минкульт|министерств|ministerul|marchel|dereneu)/iu.test(a.item[1]))||anchors.find(a=>!/^(?:Санду|Sandu)$/i.test(a.item[1]))||anchors[0];
+    const event=topics[0];
+    const c=thesisTerms.find(a=>a[1]==='Высшая судебная палата');
+    if(event.item[1]==='отмена договоров'&&anchors.some(a=>a.item===c)){
+      const party=anchors.find(a=>a.item[1]==='Молдавская митрополия');
+      return ['ВСП Молдова отмена договоров митрополия','CSJ '+(party?party.item[2]+' ':'')+'anularea contractelor'];
+    }
+    return [focus.item[1]+' '+event.item[1],focus.item[2]+' '+event.item[2]];
+  });
+  const out=[], seen=new Set();
+  for(let i=0;i<2;i++)for(const arr of buckets){
+    const x=arr[i]?.trim(), key=x&&thesisNormalize(x);
+    if(x&&!seen.has(key)){seen.add(key);out.push(x);}
+    if(out.length===12)return out;
+  }
+  return out;
+}
+function thesisMode(text){
+  const selected=$('searchMode').value;
+  return selected==='theses' || (selected==='auto' && (
+    /(?:^|\n)\s*\d{1,2}[.)]\s*\p{L}/u.test(text) ||
+    text.split(/\r?\n/).some(l=>l.length>140&&l.trim().split(/\s+/).length>18) ||
+    (text.length>200&&(/[.!?]\s+\p{L}/u).test(text))));
+}
+let editedQueriesFor=null;
+function updateThesisPreview(){
+  const text=$('q').value;
+  const mode=thesisMode(text);
+  $('queryPreview').hidden=!mode;
+  if(!mode)return;
+  if(editedQueriesFor!==text){
+    const qs=thesisQueries(text);
+    $('generatedQueries').value=qs.join('\n');
+    editedQueriesFor=text;
+  }
+  $('queryCount').textContent=parseQueries($('generatedQueries').value).length+' запросов';
+}
+const parseQueries=s=>[...new Set(s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+$('q').addEventListener('input',updateThesisPreview);
+$('searchMode').addEventListener('change',()=>{editedQueriesFor=null;updateThesisPreview();});
+$('generatedQueries').addEventListener('input',updateThesisPreview);
+
+async function searchFacebookBatch(queries){
+  const gateway=$('tg').value.trim(), failures=new Set();
+  if(!gateway)return {count:0,failures:['шлюз не настроен']};
+  let count=0,done=0,limited=false;
+  for(let i=0;i<queries.length&&!limited;i+=3){
+    await Promise.all(queries.slice(i,i+3).map(async q=>{
+      try{
+        const u=new URL(gateway);
+        if(u.protocol!=='https:')throw Error('нужен HTTPS');
+        u.searchParams.set('q',q);
+        u.searchParams.set('source','facebook');
+        u.searchParams.set('since',new Date(cutoff()).toISOString());
+        const r=await fetch(u,{signal:AbortSignal.timeout(22000)});
+        if(!r.ok){if(r.status===429)limited=true;throw Error(r.status===429?'лимит запросов':'HTTP '+r.status);}
+        const data=await r.json();
+        if(!Array.isArray(data))throw Error('неожиданный ответ сервера');
+        count++;
+        for(const item of data){
+          if(!item||typeof item!=='object')continue;
+          const post=facebookPost(item.url);
+          if(!post)continue;
+          const safe={...item,url:post.url,source:'Facebook'}, relevance=facebookRelevance(safe,q);
+          if(!relevance)continue;
+          const rank=relevance+Math.max(0,Math.min(1,Number(item.score)||0));
+          if((facebookHits.get(post.key)?.rank??0)<rank)facebookHits.set(post.key,{item:safe,rank});
+        }
+      }catch(e){failures.add(e.name==='TimeoutError'?'сервер не ответил вовремя':e.message);}
+      finally{done++;$('status').textContent='Facebook: проверено '+done+' из '+queries.length+' запросов…';}
+    }));
+  }
+  return {count,failures:[...failures]};
+}
+$('run').onclick=async()=>{const isThesis=thesisMode($('q').value);updateThesisPreview();const qs=parseQueries(isThesis?$('generatedQueries').value:$('q').value),ps=[...$('sources').querySelectorAll('input:checked')].map(x=>x.value);if(!qs.length||!ps.length){$('status').textContent='Введите запрос и выберите соцсети.';return}if(qs.some(q=>q.length>300)||qs.length>(isThesis?12:20)){$('status').textContent='Не больше '+(isThesis?12:20)+' запросов по 300 символов за запуск.';return}$('run').disabled=true;$('export').disabled=true;unverified=[];facebookHits=new Map();$('links').replaceChildren();$('fallback').open=false;let notes=[];let fbResponded=0;let geo=$('geo').checked;for(const p of ps)for(const q of qs){let a=elem('article'),g=geo?q+' (Молдова OR Moldova OR Кишинёв OR Chișinău OR Гагаузия OR Găgăuzia)':q;a.append(elem('div',p,'tag'),elem('h3',q),link('Поиск Google · фильтр индекса',google(p,g)),elem('p','Поиск на площадке','muted'),link('Открыть поиск',native(p,geo?q+' Moldova':q)));if(geo)a.append(elem('p',''),link('Русский вариант',native(p,q+' Молдова')));$('links').append(a)}save();$('status').textContent='Ищем публикации…';try{if(ps.includes('Facebook')){const fb=await searchFacebookBatch(qs);fbResponded=fb.count;for(const error of fb.failures)notes.push('Facebook: '+error);}for(const p of ps){if(p==='Facebook')continue;if(p==='YouTube'&&$('yt').value.trim()){for(const q of qs){let params=new URLSearchParams({part:'snippet',type:'video',maxResults:'25',order:'date',publishedAfter:new Date(cutoff()).toISOString(),q:geo?q+' Moldova|Молдова|Chișinău|Кишинёв|Găgăuzia|Гагаузия':q,key:$('yt').value.trim()});try{let res=await fetch('https://www.googleapis.com/youtube/v3/search?'+params);let j=await res.json();if(!res.ok)throw Error(j.error?.message||res.status);for(const i of j.items||[])add({source:p,title:i.snippet.title,text:i.snippet.description,url:'https://www.youtube.com/watch?v='+i.id.videoId,publishedAt:i.snippet.publishedAt});}catch(e){notes.push('YouTube: '+e.message);break}}}else if(['Telegram','TikTok'].includes(p)&&$('tg').value.trim()){for(const q of qs){try{let u=new URL($('tg').value);if(u.protocol!=='https:')throw Error('Нужен HTTPS');u.searchParams.set('q',q);u.searchParams.set('source',p.toLowerCase());u.searchParams.set('since',new Date(cutoff()).toISOString());let r=await fetch(u,{signal:AbortSignal.timeout(22000)});if(!r.ok)throw Error(r.status===429?'лимит запросов':r.status);let j=await r.json();if(!Array.isArray(j))throw Error('неожиданный ответ сервера');for(const i of j){if(!i||typeof i!=='object')continue;const item={...i,source:p};if(p==='Telegram'){add(item);continue}if(!safeUrl(item.url)||!validSource(item.url,p))continue;const path=new URL(item.url).pathname;if(p==='TikTok'&&!/\/video\/\d+/.test(path))continue;if(!unverified.some(x=>x.url===item.url))unverified.push(item)}}catch(e){notes.push(p+': '+e.message);break}}}else notes.push(p+': только поисковые ссылки')}}finally{unverified=[...[...facebookHits.values()].sort((a,b)=>b.rank-a.rank).map(x=>x.item),...unverified];render();$('run').disabled=false;const summary=isThesis?['По тезисам: '+qs.length+' запросов.']:[];if(ps.includes('Facebook')){summary.push(!fbResponded?'Facebook: не удалось получить выдачу.':facebookHits.size?'Facebook: найдено '+facebookHits.size+' по запросу.':'Facebook: в веб-индексе не найдено подходящих прямых ссылок. Попробуй одну ключевую фразу на строку.');}if(ps.some(p=>p!=='Facebook'))summary.push('Показано публикаций: '+visiblePosts().length+'.');$('status').textContent=[...summary,...notes].join(' · ')}};
 
 const xlsxNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const docRel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -171,5 +314,5 @@ $('export').onclick=()=>{
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
-render();setInterval(render,60000);
+updateThesisPreview();render();setInterval(render,60000);
 </script></html>
