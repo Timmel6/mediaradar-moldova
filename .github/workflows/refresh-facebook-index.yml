@@ -1,0 +1,31 @@
+name: Refresh MediaRadar Facebook link index
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mediaradar-index-refresh
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: facebook-source-index
+      - name: Collect links from publisher feeds
+        working-directory: source-index
+        run: |
+          python3 collect_article_links.py feeds --limit 8 --out "$RUNNER_TEMP/fresh.json"
+          python3 refresh_snapshot.py "$RUNNER_TEMP/fresh.json" live-posts.json
+      - name: Publish snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add source-index/live-posts.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh public Facebook links from publisher feeds'
+          git push origin HEAD:facebook-source-index
