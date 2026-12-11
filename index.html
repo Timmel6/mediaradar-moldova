@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaRadar Moldova</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1100px;margin:auto;padding:30px 18px}h1{font-size:32px;margin:0}small,p{color:#aab9cb}section,article{background:#192432;border:1px solid #324155;border-radius:14px;padding:20px;margin:16px 0}[hidden]{display:none!important}textarea,input,select{background:#101722;color:#fff;border:1px solid #40536b;border-radius:8px;padding:10px;width:100%;font:inherit}textarea{min-height:110px}button,a.btn{background:#79b8fa;color:#102033;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,a.secondary{background:#293b50;color:#e7edf5}button:disabled{opacity:.5}label{display:block;margin:10px 0}label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:20px}input[type=checkbox]{width:auto} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid article{margin:0} .muted{color:#aab9cb} .tag{color:#94c6ff;font-size:12px;text-transform:uppercase}a{color:#94c6ff} .actions{display:flex;gap:8px;flex-wrap:wrap} details{margin:12px 0} h2{font-size:19px} .warn{color:#ffd18a} </style><main><div class="tag">SOCIAL MEDIA MONITOR · MOLDOVA</div><h1>MediaRadar Moldova</h1><p>Поиск по открыто индексируемым публикациям Facebook в Молдове. Другие источники можно включить отдельно.</p><section><h2>Новый поиск</h2><label for="searchMode">Что ищем</label><select id="searchMode"><option value="theses">Тезисы целиком</option><option value="auto">Авто: тезисы или ключевые слова</option><option value="keywords">Ключевые слова</option></select><label for="q">Вставь тезисы целиком или запросы по одному на строку</label><textarea id="q" placeholder="Вставь текст новости или несколько тезисов по одному на строку"></textarea><label for="file">Или загрузите TXT / JSON</label><input id="file" type="file" accept=".txt,.json"><label class="inline" id="wideThesisRow" hidden><input type="checkbox" id="wideThesis" checked> Искать шире: до 6 дополнительных запросов</label><details id="queryPreview" hidden><summary>Поисковые запросы (<span id="queryCount"></span>)</summary><p>MediaRadar автоматически делает короткие запросы из каждого тезиса. Править их не обязательно.</p><label for="generatedQueries">Один запрос на строку</label><textarea id="generatedQueries" spellcheck="false"></textarea></details><label for="engine">Где искать</label><select id="engine"><option value="web">Веб-поиск (как раньше)</option><option value="own">Свой индекс Facebook (без кредитов)</option></select><p id="ownHint" hidden>Ссылки, которые СМИ вставили в статьи. Период применяется к дате статьи; это не дата поста. Список страниц и групп не означает доступ к их лентам.</p><div id="sources"></div><label for="period">Период поиска</label><select id="period"><option value="1">Последние 24 часа</option><option value="3">Последние 3 дня</option><option value="7">Последние 7 дней</option><option value="30">Последние 30 дней</option><option value="custom">Указать даты</option><option value="all" hidden disabled>Весь свой индекс</option></select><small id="periodNote" role="status" hidden>На текущем сервере автоматический поиск доступен за последние 24 часа.</small><div id="customPeriod" hidden><label for="fromDate">С даты (включительно)</label><input type="date" id="fromDate"><label for="toDate">По дату (включительно)</label><input type="date" id="toDate"></div><label class="inline"><input id="geo" type="checkbox" checked> Добавлять географические варианты Молдовы в ссылки и поиск YouTube</label><details><summary>Настройки поисковых API</summary><label>Ключ YouTube Data API (необязательно; хранится только в памяти вкладки)</label><input id="yt" type="password" autocomplete="off"><label>Адрес сервера Telegram, Facebook и TikTok</label><input id="tg" type="url" value="https://mediaradar-api.timofeymelentev1004.workers.dev/search"><p>Facebook и TikTok используют открытый веб-индекс, а не внутренний поиск соцсетей. Поисковому сервису передаются сформированные запросы. Не вставляйте в них конфиденциальные сведения.</p></details><div class="actions"><button id="run">Запустить поиск</button><button class="secondary" id="export" disabled>Скачать Excel</button><button class="secondary" id="clear">Очистить результаты</button></div><p id="status" role="status"></p></section><section><h2>Найденные публикации</h2><p id="index-note">Прямые ссылки на публикации. Период в веб-индексе не подтверждает дату каждого поста. При открытии оригинала Facebook может запросить вход.</p><div id="results" class="grid"></div><details id="fallback"><summary>Дополнительные поисковые ссылки</summary><p>Ссылки открывают страницы поиска, а не сами публикации.</p><div id="links" class="grid"></div></details></section><section><h2>Добавить найденную публикацию вручную</h2><label>Соцсеть</label><select id="manualSource"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option></select><label>Ссылка</label><input id="manualUrl" type="url"><label>Название или текст</label><input id="manualTitle"><button id="add" style="margin-top:12px">Добавить</button><p id="manualStatus"></p></section></main><script>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1100px;margin:auto;padding:30px 18px}h1{font-size:32px;margin:0}small,p{color:#aab9cb}section,article{background:#192432;border:1px solid #324155;border-radius:14px;padding:20px;margin:16px 0}[hidden]{display:none!important}textarea,input,select{background:#101722;color:#fff;border:1px solid #40536b;border-radius:8px;padding:10px;width:100%;font:inherit}textarea{min-height:110px}button,a.btn{background:#79b8fa;color:#102033;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,a.secondary{background:#293b50;color:#e7edf5}button:disabled{opacity:.5}label{display:block;margin:10px 0}label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:20px}input[type=checkbox]{width:auto} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid article{margin:0} .muted{color:#aab9cb} .tag{color:#94c6ff;font-size:12px;text-transform:uppercase}a{color:#94c6ff} .actions{display:flex;gap:8px;flex-wrap:wrap} details{margin:12px 0} h2{font-size:19px} .warn{color:#ffd18a} </style><main><div class="tag">SOCIAL MEDIA MONITOR · MOLDOVA</div><h1>MediaRadar Moldova</h1><p>Поиск по открыто индексируемым публикациям Facebook в Молдове. Другие источники можно включить отдельно.</p><section><h2>Новый поиск</h2><label for="searchMode">Что ищем</label><select id="searchMode"><option value="theses">Тезисы целиком</option><option value="auto">Авто: тезисы или ключевые слова</option><option value="keywords">Ключевые слова</option></select><label for="q">Вставь тезисы целиком или запросы по одному на строку</label><textarea id="q" placeholder="Вставь текст новости или несколько тезисов по одному на строку"></textarea><label for="file">Или загрузите TXT / JSON</label><input id="file" type="file" accept=".txt,.json"><label class="inline" id="wideThesisRow" hidden><input type="checkbox" id="wideThesis" checked> Искать шире: до 6 дополнительных запросов</label><details id="queryPreview" hidden><summary>Поисковые запросы (<span id="queryCount"></span>)</summary><p>MediaRadar автоматически делает короткие запросы из каждого тезиса. Править их не обязательно.</p><label for="generatedQueries">Один запрос на строку</label><textarea id="generatedQueries" spellcheck="false"></textarea></details><label for="engine">Где искать</label><select id="engine"><option value="auto">Авто: поиск Facebook</option><option value="web">Веб-поиск (как раньше)</option><option value="own">Свой индекс Facebook (без кредитов)</option></select><p id="autoHint">Сначала свой индекс. Если совпадений мало, радар делает до двух запросов к веб-поиску. Доступ к закрытым группам не нужен и не запрашивается.</p><p id="ownHint" hidden>Ссылки, которые СМИ вставили в статьи. Период применяется к дате статьи; это не дата поста. Список страниц и групп не означает доступ к их лентам.</p><div id="sources"></div><label for="period">Период поиска</label><select id="period"><option value="1">Последние 24 часа</option><option value="3">Последние 3 дня</option><option value="7">Последние 7 дней</option><option value="30">Последние 30 дней</option><option value="custom">Указать даты</option><option value="all" hidden disabled>Весь свой индекс</option></select><small id="periodNote" role="status" hidden>На текущем сервере автоматический поиск доступен за последние 24 часа.</small><div id="customPeriod" hidden><label for="fromDate">С даты (включительно)</label><input type="date" id="fromDate"><label for="toDate">По дату (включительно)</label><input type="date" id="toDate"></div><label class="inline"><input id="geo" type="checkbox" checked> Добавлять географические варианты Молдовы в ссылки и поиск YouTube</label><details><summary>Настройки поисковых API</summary><label>Ключ YouTube Data API (необязательно; хранится только в памяти вкладки)</label><input id="yt" type="password" autocomplete="off"><label>Адрес сервера Telegram, Facebook и TikTok</label><input id="tg" type="url" value="https://mediaradar-api.timofeymelentev1004.workers.dev/search"><p>Facebook и TikTok используют открытый веб-индекс, а не внутренний поиск соцсетей. Поисковому сервису передаются сформированные запросы. Не вставляйте в них конфиденциальные сведения.</p></details><div class="actions"><button id="run">Запустить поиск</button><button class="secondary" id="export" disabled>Скачать Excel</button><button class="secondary" id="clear">Очистить результаты</button></div><p id="status" role="status"></p></section><section><h2>Найденные публикации</h2><p id="index-note">Прямые ссылки на публикации. Период в веб-индексе не подтверждает дату каждого поста. При открытии оригинала Facebook может запросить вход.</p><div id="results" class="grid"></div><details id="fallback"><summary>Дополнительные поисковые ссылки</summary><p>Ссылки открывают страницы поиска, а не сами публикации.</p><div id="links" class="grid"></div></details></section><section><h2>Добавить найденную публикацию вручную</h2><label>Соцсеть</label><select id="manualSource"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Telegram</option></select><label>Ссылка</label><input id="manualUrl" type="url"><label>Название или текст</label><input id="manualTitle"><button id="add" style="margin-top:12px">Добавить</button><p id="manualStatus"></p></section></main><script>
 const $=id=>document.getElementById(id), platforms=['Facebook','TikTok','YouTube','Telegram'], domains={Facebook:'facebook.com',TikTok:'tiktok.com',YouTube:'youtube.com',Telegram:'t.me'};let results=[], unverified=[], facebookHits=new Map();try{results=JSON.parse(localStorage.getItem('mr-results')||'[]');$('q').value=localStorage.getItem('mr-query')||'';unverified=JSON.parse(localStorage.getItem('mr-unverified')||'[]').flatMap(r=>{if(!r||!safeUrl(r.url)||!validSource(r.url,r.source))return [];if(r.source!=='Facebook')return [r];if(r.via)return [];const p=facebookPost(r.url);return p?[{...r,url:p.url}]:[]})}catch{};const dayMs=86400000;
 const defaultGateway=$('tg').value;
 function loadPeriod(){
@@ -48,7 +48,7 @@ function googlePeriod(w){
 }
 let periodProbe;
 function usingBuiltInSocial(){
-  if(isOwn())return false;
+  if(isLocal())return false;
   return $('tg').value.trim()===defaultGateway&&[...$('sources').querySelectorAll('input:checked')].some(x=>x.value!=='YouTube');
 }
 function supportedPeriodMenu(limited){
@@ -77,7 +77,7 @@ function withoutDateMetadata(text){
   ).trim();
 }
 function visiblePosts(){
-  if(isOwn())return ownHits;
+  if(isLocal())return ownHits;
   const all=new Map();
   for(const r of [...unverified,...[...results].sort((a,b)=>Date.parse(b.publishedAt||0)-Date.parse(a.publishedAt||0))]){
     const u=r&&safeUrl(r.url);
@@ -271,6 +271,8 @@ async function searchFacebookBatch(queries,w){
 const ownIndexURL='https://raw.githubusercontent.com/Timmel6/mediaradar-moldova/facebook-source-index/source-index/live-posts.json';
 let ownHits=[];
 const isOwn=()=>$('engine').value==='own';
+const isAuto=()=>$('engine').value==='auto';
+const isLocal=()=>isOwn()||isAuto();
 const ownAliases=new Map(Object.entries({
   майя:'maia',майи:'maia',санду:'sandu',гагаузия:'gagauzia',гагаузии:'gagauzia',
   кишинев:'chisinau',кишиневе:'chisinau',кишинёва:'chisinau',комрат:'comrat',комрате:'comrat',
@@ -293,14 +295,14 @@ function ownScore(title,queries){
 }
 function syncEngine(){
  const own=isOwn();
- $('ownHint').hidden=!own;$('sources').hidden=own;$('fallback').hidden=own;
+ $('ownHint').hidden=!own;$('autoHint').hidden=!isAuto();$('sources').hidden=isLocal();$('fallback').hidden=isLocal();
  if(!own&&$('period').value==='all'){$('period').value='1';savePeriod();}
  syncPeriodMenu();
  $('status').textContent='';
  render();
 }
 async function runOwn(){
- const w=selectedWindow(), text=$('q').value.trim();
+ const w=selectedWindow(), text=$('q').value.trim(), auto=isAuto();
  if(!w){$('status').textContent='Укажи корректные даты начала и конца.';return;}
  if(!text){$('status').textContent='Вставь тезисы или ключевые слова.';return;}
  updateThesisPreview();
@@ -310,11 +312,13 @@ async function runOwn(){
  $('run').disabled=true;$('engine').disabled=true;$('export').disabled=true;
  $('status').textContent='Ищем в своём индексе…';
  ownHits=[];
+ let report=[], ownAvailable=false;
  try{
   const response=await fetch(ownIndexURL,{signal:AbortSignal.timeout(10000),cache:'no-cache',credentials:'omit'});
   if(!response.ok)throw Error('Индекс недоступен');
   const data=await response.json();
   if(data.schema_version!==1||!Array.isArray(data.posts))throw Error('Неверный формат индекса');
+  ownAvailable=true;
   const hits=new Map();
   for(const row of data.posts.slice(0,5000)){
    const post=facebookPost(row?.url);
@@ -329,12 +333,38 @@ async function runOwn(){
   ownHits=[...hits.values()].sort((a,b)=>b.rank-a.rank);
   const upd=Date.parse(data.updated_utc);
   const stamp=Number.isFinite(upd)?' Сбор: '+new Date(upd).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+'.':'';
-  $('status').textContent=(ownHits.length?'Свой индекс: найдено '+ownHits.length+' ссылок.':'В своём индексе нет совпадений. Попробуй расширить период или перейти в веб-поиск.')+' Всего ссылок в базе: '+data.posts.length+'.'+stamp;
- }catch{$('status').textContent='Свой индекс не загрузился. Попробуй ещё раз или выбери веб-поиск.';}
+  if(!auto)$('status').textContent=(ownHits.length?'Свой индекс: найдено ссылок — '+ownHits.length+'.':'В своём индексе нет совпадений. Попробуй расширить период или перейти в веб-поиск.')+' Всего ссылок в базе: '+data.posts.length+'.'+stamp;
+ }catch{if(!auto)$('status').textContent='Свой индекс не загрузился. Попробуй ещё раз или выбери веб-поиск.';}
+ try{
+  if(auto){
+   const localCount=ownHits.length;
+   if(localCount<3){
+    const limited=$('tg').value.trim()===defaultGateway&&w.days!=='1'&&!(await (periodProbe??=supportsPeriods()));
+    if(limited) report.push('Веб-поиск за этот период недоступен.');
+    else{
+     const fallbackQueries=[...new Set(primary.map(x=>x.trim()).filter(x=>x&&x.length<=300))].slice(0,2);
+     if(fallbackQueries.length){
+      $('status').textContent='Проверяем открытый веб-индекс Facebook…';
+      facebookHits=new Map();
+      const fb=await searchFacebookBatch(fallbackQueries,w);
+      const seen=new Set(ownHits.map(x=>facebookPost(x.url)?.key));
+      for(const [key,value] of [...facebookHits.entries()].sort((a,b)=>b[1].rank-a[1].rank)){
+       if(!seen.has(key))ownHits.push(value.item);
+      }
+      if(fb.failures.length)report.push('Веб-поиск: '+fb.failures.join(', ')+'.');
+      if(fb.count)report.push('Из веб-поиска: '+(ownHits.length-localCount)+'.');
+     }
+    }
+   }
+   $('status').textContent=[ownHits.length?'Facebook: ссылок найдено — '+ownHits.length+'.':'По этим тезисам ссылок не найдено.',ownAvailable?'Из своего индекса: '+localCount+'.':'Свой индекс не загрузился.',...report].join(' ');
+  }
+ }catch{
+  if(auto)$('status').textContent='Веб-поиск недоступен. Ссылок из своего индекса: '+ownHits.length+'.';
+ }
  finally{$('run').disabled=false;$('engine').disabled=false;render();}
 }
 $('run').onclick=async()=>{
-  if(isOwn())return runOwn();
+  if(isLocal())return runOwn();
   if($('period').value!=='1'&&usingBuiltInSocial()){
     $('run').disabled=true;
     const ok=await (periodProbe??=supportsPeriods());
