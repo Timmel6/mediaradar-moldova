@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaRadar — свой индекс, прототип</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1722;color:#e6edf5;font:16px/1.5 system-ui}main{max-width:820px;margin:36px auto;padding:0 20px}h1{line-height:1.15;margin:8px 0}p{color:#b6c4d4}label{display:block;margin:16px 0 5px}textarea,select,button,article{font:inherit;border:1px solid #40546b;border-radius:10px;padding:12px;background:#172534;color:inherit}textarea,select{width:100%}button{cursor:pointer;font-weight:700;background:#80c4ff;color:#102235;margin-top:12px}article{margin:10px 0}a{color:#93ceff}.tag{font-size:13px;color:#9dccf0}li{margin:4px 0}summary{cursor:pointer}
+</style>
+<main><div class="tag">ТЕХНИЧЕСКИЙ ПРОТОТИП</div><h1>MediaRadar: свой индекс</h1><p>Поиск Facebook-ссылок, которые СМИ вставили в свои материалы. Поиск выполняется в браузере: без авторизации, Tavily и сетевых запросов.</p>
+<label for="dataset">Набор материалов</label><select id="dataset"><option value="feed">Автоматический сбор с лент</option><option value="bench">Контрольные статьи по церковной теме</option></select>
+<p id="meta"></p><label for="q">Вставьте тезисы, по одному на строку</label><textarea id="q" rows="5" placeholder="Например: решение суда по договорам о пользовании храмами"></textarea><br>
+<button id="run">Найти ссылки</button> <button id="all" type="button">Показать весь набор</button>
+<p id="status" role="status"></p><div id="hits"></div><details><summary>Что важно знать</summary><p>Данные здесь — снимок проверки, он не обновляется автоматически. Дата относится к статье, а не посту. Если СМИ не дали ссылку, прототип не найдёт публикацию.</p></details></main>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent), el=id=>document.getElementById(id);
+const stop=new Set('которые чтобы после будет также время dupa asupra pentru care'.split(' '));
+const tokens=s=>[...new Set((s.toLowerCase().replaceAll('ё','е').normalize('NFD').replace(/\p{M}/gu,'').match(/\p{L}{4,}/gu)||[]).filter(t=>!stop.has(t)))];
+const score=(title,terms)=>{const ts=tokens(title);return terms.filter(t=>ts.some(w=>t===w||t.length>=6&&w.length>=6&&t.slice(0,5)===w.slice(0,5))).length};
+const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+function anchor(label,url){const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return make('span',label);const a=make('a',label);a.href=u.href;a.target='_blank';a.rel='noreferrer noopener';return a}
+function run(showAll){
+ const v=data[el('dataset').value];
+ const q=el('q').value.split(/\r?\n/).map(tokens).filter(t=>t.length);
+ el('hits').replaceChildren();
+ if(!showAll&&!q.length){el('status').textContent='Введите тему или тезисы.';return}
+ const hits=v.posts.map(p=>({p,s:Math.max(0,...p.sources.flatMap(s=>q.map(x=>score(s.title,x))))})).filter(x=>showAll||x.s>=2).sort((a,b)=>b.s-a.s);
+ el('status').textContent='Найдено ссылок: '+hits.length+'.';
+ for(const {p} of hits){const art=make('article','');const primary=p.sources[0];art.append(make('strong',primary.title),make('br',''),anchor('Открыть пост Facebook',p.url));const ul=make('ul','');for(const src of p.sources){const li=make('li','');li.append(anchor('Статья-источник: '+src.publisher,src.article));ul.append(li)}art.append(ul);el('hits').append(art)}
+}
+function select(){const v=data[el('dataset').value];el('meta').textContent='Проверено статей: '+v.scanned.length+'. Прямых ссылок в базе: '+v.posts.length+'.';el('hits').replaceChildren();el('status').textContent='';}
+el('dataset').onchange=select;el('run').onclick=()=>run(false);el('all').onclick=()=>run(true);select();
+</script></html>

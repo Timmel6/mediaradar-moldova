@@ -1,0 +1,1917 @@
+{
+  "expresul.md": {
+    "website": "https://www.expresul.md/",
+    "outlet": "Expresul",
+    "region": "Ungheni, Călărași",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "esp.md": {
+    "website": "https://esp.md/",
+    "outlet": "SP",
+    "region": "Bălți",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/",
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "cimpia.blogspot.com": {
+    "website": "https://cimpia.blogspot.com/?fbclid=IwAR1xXaB3irAC5lNtLHdOu6sav7gR_2Wrf6i4T4UcABf8AP0v9NtyVVV3WeM",
+    "outlet": "Cîmpia Glodenilor",
+    "region": "Glodeni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "gliadrochiana.info": {
+    "website": "https://gliadrochiana.info/",
+    "outlet": "Glia Drochiană",
+    "region": "Drochia",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "vestigagauzii.md": {
+    "website": "https://vestigagauzii.md/",
+    "outlet": "Vesti Gagauzii",
+    "region": "Comrat",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "estcurier.md": {
+    "website": "https://estcurier.md/",
+    "outlet": "Est-Curier",
+    "region": "Criuleni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "ziarulnostru.info": {
+    "website": "https://www.ziarulnostru.info/",
+    "outlet": "Ziarul Nostru",
+    "region": "Soroca",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "observatorul.md": {
+    "website": "https://observatorul.md/",
+    "outlet": "Observatorul de Nord",
+    "region": "Soroca",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "unghiul.md": {
+    "website": "https://unghiul.md/",
+    "outlet": "Unghiul",
+    "region": "Ungheni",
+    "language": "Română, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "smilefm.md": {
+    "website": "https://smilefm.md/",
+    "outlet": "Smile FM",
+    "region": "Leova, Hîncești",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "drochia.radio12345.com": {
+    "website": "https://drochia.radio12345.com/?fbclid=IwAR2Y9aEJLgao12Ofl7lr6PNSpnwQlUrFt3q780PzwVWCytjQzKBacJi5w_c",
+    "outlet": "Drochia FM",
+    "region": "Drochia",
+    "language": "Română, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "grt.md": {
+    "website": "https://grt.md/radio/",
+    "outlet": "Radio GRT",
+    "region": "Comrat",
+    "language": "Găgăuză, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "radioorhei.info": {
+    "website": "https://radioorhei.info/",
+    "outlet": "Radio Orhei",
+    "region": "Orhei",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "nts-tv.md": {
+    "website": "https://www.nts-tv.md",
+    "outlet": "NTS",
+    "region": "Taraclia",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "albasat.md": {
+    "website": "https://www.albasat.md",
+    "outlet": "Albasat TV",
+    "region": "Nisporeni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "flortv.net": {
+    "website": "https://flortv.net/",
+    "outlet": "Flor TV",
+    "region": "Florești",
+    "language": "Română, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "bas-tv.md": {
+    "website": "https://bas-tv.md/",
+    "outlet": "BAS TV",
+    "region": "Basarabeasca",
+    "language": "Rusă, Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "tvprim.md": {
+    "website": "https://www.tvprim.md/",
+    "outlet": "TV PRIM",
+    "region": "Glodeni",
+    "language": "",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "studio-l.md": {
+    "website": "https://www.studio-l.md",
+    "outlet": "Studio-L",
+    "region": "Căușeni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "liktv.org": {
+    "website": "https://liktv.org/",
+    "outlet": "LIK TV",
+    "region": "Rîbnița",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "drochia.tv": {
+    "website": "https://drochia.tv/",
+    "outlet": "Drochia TV",
+    "region": "Drochia",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "atv.md": {
+    "website": "https://atv.md/",
+    "outlet": "ATV",
+    "region": "Comrat",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "sortv.md": {
+    "website": "https://www.sortv.md",
+    "outlet": "Sor TV",
+    "region": "Soroca",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "mediatv.md": {
+    "website": "https://mediatv.md/",
+    "outlet": "Media TV",
+    "region": "Cimișlia",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "tvelita.md": {
+    "website": "https://www.tvelita.md/",
+    "outlet": "Elita TV",
+    "region": "Rezina",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "ecoul.md": {
+    "website": "https://ecoul.md/contact/",
+    "outlet": "Ecoul Nordului",
+    "region": "Sîngerei",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "nordinfo.md": {
+    "website": "https://nordinfo.md",
+    "outlet": "Nordinfo.md",
+    "region": "Bălți",
+    "language": "Română, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "prime.sortv.md": {
+    "website": "https://prime.sortv.md/",
+    "outlet": "prime.sortv.md",
+    "region": "Soroca",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "voceata.md": {
+    "website": "https://voceata.md/",
+    "outlet": "Voceata.md (Elita TV)",
+    "region": "Rezina",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "stiridesud.info": {
+    "website": "https://www.stiridesud.info/",
+    "outlet": "stiridesud.info",
+    "region": "Leova",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "rezinainobiectiv.md": {
+    "website": "https://rezinainobiectiv.md/",
+    "outlet": "Rezina în Obiectiv",
+    "region": "Rezina",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "vmeste.md": {
+    "website": "https://vmeste.md/",
+    "outlet": "vmeste.md",
+    "region": "Cahul",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "opinialibera.md": {
+    "website": "https://opinialibera.md/",
+    "outlet": "opinialibera.md",
+    "region": "Orhei",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "edit.ocn.md": {
+    "website": "https://edit.ocn.md/",
+    "outlet": "Edit.ocn.md",
+    "region": "Ocnița",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "ialovenionline.md": {
+    "website": "https://ialovenionline.md/",
+    "outlet": "Ialovenionline.md",
+    "region": "Ialoveni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "tuk.md": {
+    "website": "https://tuk.md/",
+    "outlet": "Tuk.md",
+    "region": "Taraclia",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "feedback.md": {
+    "website": "https://feedback.md/",
+    "outlet": "Feedback.md",
+    "region": "Basarabeasca",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "impulstv.com": {
+    "website": "https://impulstv.com/",
+    "outlet": "Impuls TV",
+    "region": "Șoldănești",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "news.ungheni.org": {
+    "website": "https://news.ungheni.org",
+    "outlet": "News.Ungheni.org",
+    "region": "Ungheni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "laf.md": {
+    "website": "https://laf.md/",
+    "outlet": "Laf.md",
+    "region": "Comrat",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "gagauzinfo.md": {
+    "website": "https://gagauzinfo.md/",
+    "outlet": "Gagauzinfo.md",
+    "region": "Comrat",
+    "language": "Rusă",
+    "sources": [
+      "https://date.api.md/",
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "leova.org": {
+    "website": "https://www.leova.org/",
+    "outlet": "Leova.org",
+    "region": "Leova",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "ziuadeazi.md": {
+    "website": "https://ziuadeazi.md/",
+    "outlet": "Ziuadeazi.md",
+    "region": "Cahul",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "nordnews.md": {
+    "website": "https://nordnews.md/",
+    "outlet": "Nordnews.md",
+    "region": "Bălți",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "hn24.net": {
+    "website": "https://hn24.net/",
+    "outlet": "Hn24.net",
+    "region": "Hîncești",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "plaiul-orheian.md": {
+    "website": "https://plaiul-orheian.md/",
+    "outlet": "Plaiul Orheian",
+    "region": "Orhei",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "tvn.md": {
+    "website": "https://www.tvn.md/",
+    "outlet": "TV Nord",
+    "region": "Bălți",
+    "language": "Română, Rusă",
+    "sources": [
+      "https://date.api.md/"
+    ]
+  },
+  "unghiul.com": {
+    "website": "https://unghiul.com",
+    "outlet": "Unghiul.com",
+    "region": "Ungheni",
+    "language": "Română",
+    "sources": [
+      "https://date.api.md/",
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "jurnal.md": {
+    "website": "https://www.jurnal.md/",
+    "outlet": "Jurnal.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "unimedia.info": {
+    "website": "https://unimedia.info/",
+    "outlet": "UNIMEDIA",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "curaj.net": {
+    "website": "https://www.curaj.net/",
+    "outlet": "Curaj.net",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "hotnews.md": {
+    "website": "https://www.hotnews.md/",
+    "outlet": "HotNews",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "politik.md": {
+    "website": "https://www.politik.md/",
+    "outlet": "Politik.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "vesti.md": {
+    "website": "https://www.vesti.md/",
+    "outlet": "Vesti.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "observator.md": {
+    "website": "https://www.observator.md/",
+    "outlet": "Observator.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "realitatea.md": {
+    "website": "https://www.realitatea.md/",
+    "outlet": "Realitatea.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://mediaprdatabase.com/media-list/moldova",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "24h.md": {
+    "website": "https://24h.md/",
+    "outlet": "24h.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "protv.md": {
+    "website": "https://www.protv.md/",
+    "outlet": "ProTV Chişinău",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "jurnaltv.md": {
+    "website": "https://www.jurnaltv.md/",
+    "outlet": "Jurnal TV",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "trm.md": {
+    "website": "https://www.trm.md/",
+    "outlet": "Teleradio Moldova",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "publika.md": {
+    "website": "https://www.publika.md/",
+    "outlet": "PUBLIKA TV",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "tv7.md": {
+    "website": "https://www.tv7.md/",
+    "outlet": "TV7",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "europalibera.org": {
+    "website": "https://Europalibera.org",
+    "outlet": "Europa Liberă",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "timpul.md": {
+    "website": "https://www.timpul.md/",
+    "outlet": "Timpul",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "zdg.md": {
+    "website": "https://www.zdg.md/",
+    "outlet": "Ziarul de Garda",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "contrafort.md": {
+    "website": "https://www.contrafort.md/",
+    "outlet": "Contrafort",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "sud-est.md": {
+    "website": "https://www.sud-est.md/",
+    "outlet": "Sud-Est",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "moldova-suverana.md": {
+    "website": "https://www.moldova-suverana.md/",
+    "outlet": "Moldova-Suverana",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "cuvantul.api.md": {
+    "website": "https://cuvantul.api.md/",
+    "outlet": "Cuvântul",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "vedomosti.md": {
+    "website": "https://www.vedomosti.md/",
+    "outlet": "Молдавские Ведомости",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "kp.md": {
+    "website": "https://www.kp.md/",
+    "outlet": "Комсомольская правда",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "flux.md": {
+    "website": "https://flux.md/",
+    "outlet": "Flux",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "infotag.md": {
+    "website": "https://www.infotag.md/",
+    "outlet": "Infotag",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "informaket.md": {
+    "website": "https://www.informaket.md/",
+    "outlet": "Informaket",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "interlic.md": {
+    "website": "https://www.interlic.md/",
+    "outlet": "Interlic",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "moldpres.md": {
+    "website": "https://www.moldpres.md/",
+    "outlet": "Moldpres",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "newsmoldova.md": {
+    "website": "https://newsmoldova.md/",
+    "outlet": "Noutăţi-Moldova",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "ijc.md": {
+    "website": "https://www.ijc.md/",
+    "outlet": "Centrul independent de jurnalism",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "investigatii.md": {
+    "website": "https://www.investigatii.md/",
+    "outlet": "Centrul de investigații jurnalistice",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line",
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "consiliuldepresa.md": {
+    "website": "https://consiliuldepresa.md/ro/page/despre-consiliu",
+    "outlet": "Consiliul de Presă din Republica Moldova",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://old.aap.gov.md/biblioteca/ro/article/mass-media-line"
+    ]
+  },
+  "news.yam.md": {
+    "website": "https://news.yam.md/ro/",
+    "outlet": "Молдова",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "azi.md": {
+    "website": "https://www.azi.md",
+    "outlet": "Moldova-Azi",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "stireazilei.md": {
+    "website": "https://www.stireazilei.md/",
+    "outlet": "Stirea Zilei",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "unimedia.md": {
+    "website": "https://www.unimedia.md",
+    "outlet": "UNIMEDIA",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "financiarul.org": {
+    "website": "https://www.financiarul.org",
+    "outlet": "Financiarul",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "businessexpert.md": {
+    "website": "https://www.businessexpert.md/",
+    "outlet": "BusinessExpert",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "voceabasarabiei.com": {
+    "website": "https://www.voceabasarabiei.com/",
+    "outlet": "Vocea Basarabiei",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "actualpress.md": {
+    "website": "https://www.actualpress.md/",
+    "outlet": "ActualPress",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "omega.md": {
+    "website": "https://www.omega.md/",
+    "outlet": "OMEGA",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "press.try.md": {
+    "website": "https://press.try.md",
+    "outlet": "Press-Obozrenie",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "pan.md": {
+    "website": "https://www.pan.md/",
+    "outlet": "Panorama",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "allmoldova.md": {
+    "website": "https://www.allmoldova.md/ro/index.html",
+    "outlet": "AllMoldova",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "moldnews.md": {
+    "website": "https://www.moldnews.md",
+    "outlet": "Moldnews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "eurotv.md": {
+    "website": "https://www.eurotv.md/",
+    "outlet": "EuroTV",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "nit.md": {
+    "website": "https://www.nit.md/",
+    "outlet": "NIT",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "ziar.jurnal.md": {
+    "website": "https://ziar.jurnal.md",
+    "outlet": "Jurnal de Chisinau",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "logos.press.md": {
+    "website": "https://logos.press.md",
+    "outlet": "Economiceskoe Obozrenie",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "estcurier.api.md": {
+    "website": "https://estcurier.api.md/",
+    "outlet": "Est Curier",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "odn.info.md": {
+    "website": "https://odn.info.md",
+    "outlet": "Observatorul de Nord",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "novayagazeta.org.ru": {
+    "website": "https://novayagazeta.org.ru/",
+    "outlet": "Новая Газета Приднестровье",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "eco.md": {
+    "website": "https://www.eco.md",
+    "outlet": "ECOnomist",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "trud7.md": {
+    "website": "https://www.trud7.md/",
+    "outlet": "Труд7",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "expresul.com": {
+    "website": "https://www.expresul.com/",
+    "outlet": "Expresul de Ungheni",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "voceabasarabiei.net": {
+    "website": "https://www.voceabasarabiei.net/",
+    "outlet": "Vocea Basarabiei",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "radiomedia.md": {
+    "website": "https://www.radiomedia.md/",
+    "outlet": "Radio Media Cimislia",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "basa.md": {
+    "website": "https://www.basa.md",
+    "outlet": "BASA-press",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "ipn.md": {
+    "website": "https://www.ipn.md",
+    "outlet": "IPN",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "deca.md": {
+    "website": "https://www.deca.md",
+    "outlet": "DECA-press",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "olvia.idknet.com": {
+    "website": "https://www.olvia.idknet.com/",
+    "outlet": "Olvia-press",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://news.yam.md/en/p/media"
+    ]
+  },
+  "noi.md": {
+    "website": "https://noi.md",
+    "outlet": "noi.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "stiri.md": {
+    "website": "https://stiri.md",
+    "outlet": "stiri.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://mediaprdatabase.com/media-list/moldova",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "point.md": {
+    "website": "https://point.md",
+    "outlet": "point.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://mediaprdatabase.com/media-list/moldova",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "newsmaker.md": {
+    "website": "https://newsmaker.md",
+    "outlet": "newsmaker.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "tv8.md": {
+    "website": "https://tv8.md",
+    "outlet": "tv8.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "diez.md": {
+    "website": "https://diez.md",
+    "outlet": "diez.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "agora.md": {
+    "website": "https://agora.md",
+    "outlet": "agora.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "md.kp.media": {
+    "website": "https://md.kp.media",
+    "outlet": "md.kp.media",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "gagauznews.com": {
+    "website": "https://gagauznews.com",
+    "outlet": "gagauznews.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://moldova.mom-gmr.org/ro/media/online/"
+    ]
+  },
+  "deschide.md": {
+    "website": "https://deschide.md",
+    "outlet": "deschide.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://mediaprdatabase.com/media-list/moldova",
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "inprofunzime.md": {
+    "website": "https://inprofunzime.md",
+    "outlet": "inprofunzime.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "abcnews.md": {
+    "website": "https://abcnews.md",
+    "outlet": "abcnews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "politics.md": {
+    "website": "https://politics.md",
+    "outlet": "politics.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "adevarul.md": {
+    "website": "https://adevarul.md",
+    "outlet": "adevarul.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "adrgagauzia.md": {
+    "website": "https://adrgagauzia.md",
+    "outlet": "adrgagauzia.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "pridnestrovie-daily.net": {
+    "website": "https://pridnestrovie-daily.net",
+    "outlet": "pridnestrovie-daily.net",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "mama.md": {
+    "website": "https://mama.md",
+    "outlet": "mama.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "privesc.eu": {
+    "website": "https://privesc.eu",
+    "outlet": "privesc.eu",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "altfel.md": {
+    "website": "https://altfel.md",
+    "outlet": "altfel.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "media-azi.md": {
+    "website": "https://media-azi.md",
+    "outlet": "media-azi.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "provincial.md": {
+    "website": "https://provincial.md",
+    "outlet": "provincial.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "autoexpert.md": {
+    "website": "https://autoexpert.md",
+    "outlet": "autoexpert.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "mesaj.md": {
+    "website": "https://mesaj.md",
+    "outlet": "mesaj.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "bizlaw.md": {
+    "website": "https://bizlaw.md",
+    "outlet": "bizlaw.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "moldova.org": {
+    "website": "https://moldova.org",
+    "outlet": "moldova.org",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "report.md": {
+    "website": "https://report.md",
+    "outlet": "report.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "cotidianul.md": {
+    "website": "https://cotidianul.md",
+    "outlet": "cotidianul.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "rise.md": {
+    "website": "https://rise.md",
+    "outlet": "rise.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "curentul.md": {
+    "website": "https://curentul.md",
+    "outlet": "curentul.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "moldova9.com": {
+    "website": "https://moldova9.com",
+    "outlet": "moldova9.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "rnovosti.info": {
+    "website": "https://rnovosti.info",
+    "outlet": "rnovosti.info",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "dd5500.ru": {
+    "website": "https://dd5500.ru",
+    "outlet": "dd5500.ru",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "scheme.md": {
+    "website": "https://scheme.md",
+    "outlet": "scheme.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "moldovenii.md": {
+    "website": "https://moldovenii.md",
+    "outlet": "moldovenii.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "sic.md": {
+    "website": "https://sic.md",
+    "outlet": "sic.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "mold-street.md": {
+    "website": "https://mold-street.md",
+    "outlet": "mold-street.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "sporter.md": {
+    "website": "https://sporter.md",
+    "outlet": "sporter.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "ea.md": {
+    "website": "https://ea.md",
+    "outlet": "ea.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "sputnik.md": {
+    "website": "https://sputnik.md",
+    "outlet": "sputnik.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "evz.md": {
+    "website": "https://evz.md",
+    "outlet": "evz.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "stopfals.md": {
+    "website": "https://stopfals.md",
+    "outlet": "stopfals.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "gagauznews.md": {
+    "website": "https://gagauznews.md",
+    "outlet": "gagauznews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "telegraph.md": {
+    "website": "https://telegraph.md",
+    "outlet": "telegraph.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "nord.md": {
+    "website": "https://nord.md",
+    "outlet": "nord.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "tribuna.md": {
+    "website": "https://tribuna.md",
+    "outlet": "tribuna.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "ialovnews.md": {
+    "website": "https://ialovnews.md",
+    "outlet": "ialovnews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "novostipmr.com": {
+    "website": "https://novostipmr.com",
+    "outlet": "novostipmr.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "independent.md": {
+    "website": "https://independent.md",
+    "outlet": "independent.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "oamenisikilometri.md": {
+    "website": "https://oamenisikilometri.md",
+    "outlet": "oamenisikilometri.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "ziarunational.md": {
+    "website": "https://ziarunational.md",
+    "outlet": "ziarunational.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "info-prim.md": {
+    "website": "https://info-prim.md",
+    "outlet": "info-prim.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "perfecte.md": {
+    "website": "https://perfecte.md",
+    "outlet": "perfecte.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "zpmr.ru": {
+    "website": "https://zpmr.ru",
+    "outlet": "zpmr.ru",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "pmr.md": {
+    "website": "https://pmr.md",
+    "outlet": "pmr.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "zugo.md": {
+    "website": "https://zugo.md",
+    "outlet": "zugo.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "https://apel.md/wp-content/uploads/2023/02/Studiu-privind-finantarea-mass-mediei_2020.pdf#page=82"
+    ]
+  },
+  "radiomoldova.md": {
+    "website": "https://radiomoldova.md",
+    "outlet": "radiomoldova.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "moldova1.md": {
+    "website": "https://moldova1.md",
+    "outlet": "moldova1.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "moldova2.md": {
+    "website": "https://moldova2.md",
+    "outlet": "moldova2.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "tvrmoldova.md": {
+    "website": "https://tvrmoldova.md",
+    "outlet": "tvrmoldova.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "rupor.md": {
+    "website": "https://rupor.md",
+    "outlet": "rupor.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "ecofm.md": {
+    "website": "https://ecofm.md",
+    "outlet": "ecofm.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "gagauzmedia.md": {
+    "website": "https://gagauzmedia.md",
+    "outlet": "gagauzmedia.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "ziua.md": {
+    "website": "https://ziua.md",
+    "outlet": "ziua.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "info1.md": {
+    "website": "https://info1.md",
+    "outlet": "info1.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "bani.md": {
+    "website": "https://bani.md",
+    "outlet": "bani.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "monitor.md": {
+    "website": "https://monitor.md",
+    "outlet": "monitor.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "rlive.md": {
+    "website": "https://rlive.md",
+    "outlet": "rlive.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "moldovalive.md": {
+    "website": "https://moldovalive.md",
+    "outlet": "moldovalive.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "moldstreet.md": {
+    "website": "https://moldstreet.md",
+    "outlet": "moldstreet.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "mold-street.com": {
+    "website": "https://mold-street.com",
+    "outlet": "mold-street.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "tvc21.md": {
+    "website": "https://tvc21.md",
+    "outlet": "tvc21.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "canal5.md": {
+    "website": "https://canal5.md",
+    "outlet": "canal5.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "canal3.md": {
+    "website": "https://canal3.md",
+    "outlet": "canal3.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "canal2.md": {
+    "website": "https://canal2.md",
+    "outlet": "canal2.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "one.md": {
+    "website": "https://one.md",
+    "outlet": "one.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "starnews.md": {
+    "website": "https://starnews.md",
+    "outlet": "starnews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "breakingnews.md": {
+    "website": "https://breakingnews.md",
+    "outlet": "breakingnews.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "regional.md": {
+    "website": "https://regional.md",
+    "outlet": "regional.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "logos-pres.md": {
+    "website": "https://logos-pres.md",
+    "outlet": "logos-pres.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "amp.md": {
+    "website": "https://amp.md",
+    "outlet": "amp.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "jurnalul.md": {
+    "website": "https://jurnalul.md",
+    "outlet": "jurnalul.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "voceabasarabiei.md": {
+    "website": "https://voceabasarabiei.md",
+    "outlet": "voceabasarabiei.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "radiochisinau.md": {
+    "website": "https://radiochisinau.md",
+    "outlet": "radiochisinau.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "radioorhei.md": {
+    "website": "https://radioorhei.md",
+    "outlet": "radioorhei.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "bas-tv.com": {
+    "website": "https://bas-tv.com",
+    "outlet": "bas-tv.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "tsv.md": {
+    "website": "https://tsv.md",
+    "outlet": "tsv.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "ru.publika.md": {
+    "website": "https://ru.publika.md",
+    "outlet": "ru.publika.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "aif.md": {
+    "website": "https://aif.md",
+    "outlet": "aif.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "jurnalist.md": {
+    "website": "https://jurnalist.md",
+    "outlet": "jurnalist.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "ziarulnational.md": {
+    "website": "https://ziarulnational.md",
+    "outlet": "ziarulnational.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "zp.md": {
+    "website": "https://zp.md",
+    "outlet": "zp.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "analitic.md": {
+    "website": "https://analitic.md",
+    "outlet": "analitic.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "lafmd.com": {
+    "website": "https://lafmd.com",
+    "outlet": "lafmd.com",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "cusens.md": {
+    "website": "https://cusens.md",
+    "outlet": "cusens.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "anticoruptie.md": {
+    "website": "https://anticoruptie.md",
+    "outlet": "anticoruptie.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "zonadesecuritate.md": {
+    "website": "https://zonadesecuritate.md",
+    "outlet": "zonadesecuritate.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  },
+  "democratia.md": {
+    "website": "https://democratia.md",
+    "outlet": "democratia.md",
+    "region": "",
+    "language": "",
+    "sources": [
+      "project_discovery_candidate"
+    ]
+  }
+}

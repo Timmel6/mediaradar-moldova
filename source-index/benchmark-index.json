@@ -1,0 +1,110 @@
+{
+  "captured_utc": "2026-12-11T12:44:51.071930+00:00",
+  "posts": [
+    {
+      "url": "https://www.facebook.com/mc.gov.md/posts/pfbid0JqLf9fgeXXJkoYRHqUPSF49xK3YJyxg55CMaFmkHMgtr3yFxEMb3JLWTQQHQXB8rl",
+      "sources": [
+        {
+          "publisher": "radiomoldova.md",
+          "article": "https://radiomoldova.md/p/91624/dreptul-de-folosinta-asupra-bisericilor-va-fi-reglementat-prin-contracte-cu-parohiile-precizarile-ministerului-culturii-dupa-decizia-definitiva-a-in",
+          "title": "Dreptul de folosință asupra bisericilor va fi reglementat prin contracte cu parohiile: Precizările Ministerului Culturii, după decizia definitivă a instanței",
+          "article_date": ""
+        }
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/reel/1156228440478033",
+      "sources": [
+        {
+          "publisher": "hotnews.md",
+          "article": "https://hotnews.md/video-irina-vlah-revine-la-propunerea-privind-referendumurile-locale-soarta-bisericilor-trebuie-decisa-de-credinciosii-insisi/",
+          "title": "VIDEO | Irina Vlah revine la propunerea privind referendumurile locale: „Soarta bisericilor trebuie decisă de credincioșii înșiși” | HotNews.md",
+          "article_date": "2026-12-08T15:56:02+00:00"
+        }
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/mitropoliabasarabiei/posts/pfbid0sfrXszWNN5J8vRT9rmh1pAuAmsdQg2HhfgVqSdThDTRV8FEfsJjtHZ9VXNs91ULVl",
+      "sources": [
+        {
+          "publisher": "w.moldpres.md",
+          "article": "https://w.moldpres.md/rom/societate/mitropolia-basarabiei-a-castigat-procesul-privind-folosinta-lacasurilor-de-cult-ocrotite-de-stat-dupa-16-ani-de-judecata",
+          "title": "Mitropolia Basarabiei a câștigat procesul privind folosința lăcașurilor de cult ocrotite de stat, după 16 ani de judecată",
+          "article_date": "2026-12-08T16:07:00Z"
+        }
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/CLTurcanu/posts/pfbid02VKCgNVe4QBcx5mP4yZPBaQtbHL1zsetwP6G8xWmdLG7rgr8Nxz2g9Jw8MkycjmFwl",
+      "sources": [
+        {
+          "publisher": "w.moldpres.md",
+          "article": "https://w.moldpres.md/rom/societate/mitropolia-basarabiei-a-castigat-procesul-privind-folosinta-lacasurilor-de-cult-ocrotite-de-stat-dupa-16-ani-de-judecata",
+          "title": "Mitropolia Basarabiei a câștigat procesul privind folosința lăcașurilor de cult ocrotite de stat, după 16 ani de judecată",
+          "article_date": "2026-12-08T16:07:00Z"
+        },
+        {
+          "publisher": "moldova1.md",
+          "article": "https://moldova1.md/p/92182",
+          "title": "Victorie definitivă pentru Mitropolia Basarabiei în disputa cu Mitropolia Moldovei: Contractele privind folosința lăcașurilor de cult, anulate",
+          "article_date": ""
+        }
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/reel/2267880343790829",
+      "sources": [
+        {
+          "publisher": "spzh.eu",
+          "article": "https://spzh.eu/ru/news/98661-moldavskij-arkhierej-otkazalsja-peredavat-rumynskoj-tserkvi-khramy-eparkhii",
+          "title": "Молдавский архиерей отказался передавать Румынской Церкви храмы епархии",
+          "article_date": ""
+        }
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/share/p/14y2gsv7LW2",
+      "sources": [
+        {
+          "publisher": "evz.ro",
+          "article": "https://evz.ro/mitropolitul-vladimir-face-apel-la-unitate-dupa-ce-mitropolia-moldovei-a-pierdut-procesul-pentru-lacasurile-de-cult.html",
+          "title": "Mitropolitul Vladimir face apel la unitate",
+          "article_date": "2026-12-09T10:59:04+00:00"
+        }
+      ]
+    }
+  ],
+  "scanned": [
+    [
+      "radiomoldova.md",
+      "https://radiomoldova.md/p/91624/dreptul-de-folosinta-asupra-bisericilor-va-fi-reglementat-prin-contracte-cu-parohiile-precizarile-ministerului-culturii-dupa-decizia-definitiva-a-in",
+      1
+    ],
+    [
+      "hotnews.md",
+      "https://hotnews.md/video-irina-vlah-revine-la-propunerea-privind-referendumurile-locale-soarta-bisericilor-trebuie-decisa-de-credinciosii-insisi/",
+      1
+    ],
+    [
+      "w.moldpres.md",
+      "https://w.moldpres.md/rom/societate/mitropolia-basarabiei-a-castigat-procesul-privind-folosinta-lacasurilor-de-cult-ocrotite-de-stat-dupa-16-ani-de-judecata",
+      2
+    ],
+    [
+      "moldova1.md",
+      "https://moldova1.md/p/92182",
+      1
+    ],
+    [
+      "spzh.eu",
+      "https://spzh.eu/ru/news/98661-moldavskij-arkhierej-otkazalsja-peredavat-rumynskoj-tserkvi-khramy-eparkhii",
+      1
+    ],
+    [
+      "evz.ro",
+      "https://evz.ro/mitropolitul-vladimir-face-apel-la-unitate-dupa-ce-mitropolia-moldovei-a-pierdut-procesul-pentru-lacasurile-de-cult.html",
+      1
+    ]
+  ],
+  "errors": []
+}
