@@ -281,15 +281,51 @@ const ownAliases=new Map(Object.entries({
   храмы:'biserici',храмов:'biserici',влах:'vlah',ирина:'irina',референдум:'referendum'
 }));
 const ownStop=new Set('и или по про за это еще что был какие было самый после чтобы из всех там тоже которые din dupa care este sunt pentru despre asupra dela unui unui unei site moldova'.split(' '));
+const ownCyr=Object.freeze({
+ а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'io',ж:'j',з:'z',и:'i',й:'i',к:'k',л:'l',м:'m',
+ н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'shch',
+ ъ:'',ы:'i',ь:'',э:'a',ю:'iu',я:'ia',і:'i',ї:'i',є:'ie',ґ:'g'
+});
+const ownPlain=w=>w.normalize('NFD').replace(/\p{M}/gu,'');
 function ownWords(s){
- return [...new Set(String(s||'').toLowerCase().normalize('NFC').match(/[\p{L}\d]+/gu)?.map(x=>(ownAliases.get(x)||x).normalize('NFD').replace(/\p{M}/gu,'')).filter(x=>x.length>2&&!ownStop.has(x))||[])];
+ const tokens=String(s||'').toLowerCase().normalize('NFC').match(/[\p{L}\d]+/gu)||[];
+ return [...new Set(tokens.map(x=>ownAliases.get(x)||x).filter(x=>x.length>2&&!ownStop.has(ownPlain(x))))];
+}
+// Only a cross-script name match, not a translation of the headline.
+function ownNameKey(w,isCyr){
+ if(isCyr)return Array.from(w,c=>ownCyr[c]??c).join('');
+ return ownPlain(w.replace(/[șş]/g,'sh').replace(/[țţ]/g,'ts'))
+  .replace(/ch(?=[ei])/g,'k').replace(/c(?=[ei])/g,'ch')
+  .replace(/c(?!h)/g,'k').replace(/qu/g,'k').replace(/x/g,'ks');
 }
 function ownScore(title,queries){
- const words=ownWords(title);
+ const record=w=>({plain:ownPlain(w),cyr:/^\p{Script=Cyrillic}+$/u.test(w),
+   latin:/^\p{Script=Latin}+$/u.test(w),word:w});
+ const indexed=ownWords(title).map(record);
  let best=0;
  for(const ts of queries){
-  const hits=ts.filter(t=>words.some(w=>t===w||(t.length>=5&&w.length>=5&&t.slice(0,5)===w.slice(0,5)))).length;
-  if(hits&&hits>=Math.min(2,ts.length))best=Math.max(best,hits+hits/ts.length);
+  if(!ts.length)continue;
+  const tokens=ts.map(record), used=new Set();
+  let strong=0, cross=0;
+  // Do not count one headline token for two different query tokens.
+  for(const t of tokens){
+   const i=indexed.findIndex((w,i)=>!used.has(i)&&w.plain===t.plain);
+   if(i>=0){used.add(i);t.matched=true;strong++;}
+  }
+  for(const t of tokens.filter(t=>!t.matched)){
+   const i=indexed.findIndex((w,i)=>!used.has(i)&&t.plain.length>=5&&w.plain.length>=5&&t.plain.slice(0,5)===w.plain.slice(0,5));
+   if(i>=0){used.add(i);t.matched=true;strong++;}
+  }
+  if(ts.length>=2){
+   for(const t of tokens.filter(t=>!t.matched&&(t.cyr||t.latin))){
+    const key=ownNameKey(t.word,t.cyr);
+    if(key.length<3)continue;
+    const i=indexed.findIndex((w,i)=>!used.has(i)&&((t.cyr&&w.latin)||(t.latin&&w.cyr))&&key===ownNameKey(w.word,w.cyr));
+    if(i>=0){used.add(i);cross++;}
+   }
+  }
+  const hits=strong+cross;
+  if(hits>=Math.min(2,ts.length))best=Math.max(best,hits+hits/ts.length-cross*0.25);
  }
  return best;
 }
