@@ -24,6 +24,10 @@ CREATE TABLE pending_sites (
     site TEXT PRIMARY KEY NOT NULL,
     reason TEXT NOT NULL
 );
+CREATE TABLE user_community_candidates (
+    facebook_url TEXT PRIMARY KEY NOT NULL,
+    access_status TEXT NOT NULL CHECK (access_status = 'unverified')
+);
 CREATE INDEX ix_pages_outlet ON facebook_pages(outlet);
 """
 def safe_site(url):
@@ -46,6 +50,13 @@ def build(source,target):
      assert safe_site(e['proof_url'])
      db.execute('INSERT INTO page_evidence VALUES(?,?,?)',(p['facebook_url'],e['proof_url'],e['proof_kind']))
    db.executemany('INSERT INTO pending_sites VALUES(?,?)',((p['site'],p['reason']) for p in data['pending']))
+   supplied=source.with_name('user-community-candidates.json')
+   if supplied.is_file():
+    links=json.loads(supplied.read_text(encoding='utf-8')).get('links',[])
+    for url in links:
+     p=urlsplit(url)
+     assert safe_site(url) and p.hostname=='www.facebook.com' and p.path.startswith('/groups/') and not p.query and not p.fragment
+     db.execute("INSERT INTO user_community_candidates VALUES(?, 'unverified')",(url,))
    assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
    assert db.execute('SELECT count(*) FROM facebook_pages').fetchone()[0]==len(data['pages'])
   name.replace(target)
