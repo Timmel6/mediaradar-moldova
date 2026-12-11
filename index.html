@@ -83,7 +83,7 @@ function facebookRelevance(item, query) {
   const title = fbTerms(item.title), body = fbTerms([item.text, path].join(' '));
   const matches = (words, term) => words.some(w => w === term || (term.length >= 6 && w.length >= 5 && w.startsWith(term.slice(0,-2))));
   const hits = terms.filter(t => matches(title,t) || matches(body,t));
-  if (!hits.length || (terms.length > 2 && hits.length < 2)) return null;
+  if (!hits.length || hits.length < Math.min(2,terms.length)) return null;
   const strong=hits.length>=Math.ceil(terms.length*0.6);
   return {strong,rank:(strong?5:0)+hits.length/terms.length*4+hits.filter(t=>matches(title,t)).length/terms.length*2};
 }
@@ -117,8 +117,8 @@ function thesisCandidates(part,stats){
   const names=ranked.filter(t=>t.named), event=ranked.filter(t=>!t.named);
   const join=arr=>[...new Set(arr)].sort((a,b)=>a.i-b.i).map(t=>t.raw).join(' ');
   const compact=names.length&&event.length?[...names.slice(0,2),...event.slice(0,2)]:ranked.slice(0,4);
-  const broad=names.length&&event.length?[names[0],event[0]]:ranked.slice(0,2);
-  const other=names.length&&event.length>1?[...names.slice(0,2),event[1]]:first.slice(0,3);
+  const broad=names.length&&event.length?[names.find(t=>/^\p{Lu}{2,8}$/u.test(t.raw))||names[0],...event.slice(0,2)]:ranked.slice(0,3);
+  const other=names.length&&event.length>1?[...names.slice(0,2),...event.slice(1,3)]:first.slice(0,3);
   return [join(compact),join(broad),join(other)];
 }
 function thesisQueries(text,wide=false){
