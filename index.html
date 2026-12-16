@@ -163,13 +163,19 @@ function add(r){if(!safeUrl(r.url)||!validSource(r.url,r.source)||(!r.manual&&!f
 
 const thesisNormalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const thesisStop=new Set(('это того году года также можно надо могут новый новая новые всего очень заявил заявила сообщили сейчас будет были после перед против через время этой этот были если либо более между через около однако также которые которая которые рассказал сообщает сегодня завтра вчера окончательно исключительно продуманная спланированная представляет обсуждает предложения anunta extinderea заявил заявила должен должна хотят хочет заявил проведено уточнили недавно данный данных данной многим даже только среднем хватает поддержкой поистине некоторых исключительные живут счастья подарков средний днях вердикт всякий просто вообще снова издевательство позор мираж дичь кураторы любые такая такой именно кароче короче твердят делают делает делали показывает якобы ситуацию неделю месяц год говорит вместе теперь кроме снова пока вновь начнут начали идет больше менее часто работы вопрос решение смогли решили сделать уже про над под для при что как кто где был еще они над так или том тем тут все вот них нее нам вас там чем чем-то a an the and for with from about this that these those into their said says new will after before de din prin pentru despre este sunt fost care celor unei unui sa dupa luni marti miercuri joi vineri sambata duminica azi ieri astazi potrivit spune anunta declarat mai mult cat catre fara intre spre cand unde acest aceasta aceste noi noua noi acum iar pe cu la si in un o al ale ai').split(' '));
+// Generic subjects also work without a predefined topic: prefer the event, affected object and names.
+const thesisNoise=/^(?:очередн|полн|совершенн|никто|думал|главн|власт|власть|напрасн|ужасн|режим|приспешник|кукловод|раскольник|безграмотн|наглост|жадност|откровенн|якобы|показательн|удобн|пуст\p{L}* формальн|снова|безусловн|поистине|настоящ\p{L}*|едва|роскош|издевател|пропагандистск|ситуаци|пример|истори|люд|человек|человеч|поколени|проблем|вопрос|реальн|очевидн|возможн|провал|катастроф|страшн|плащ|разменн|подготовк|расплачива|поздравлен|праздник|dezastr|rusin|evident|realitat|situati|problem|exempl|posibil|oamen|intr-adevar)\p{L}*$/u;
+const thesisEvent=/^(?:взят|вымог|мошеннич|подкуп|затоп|прорыв|карантин|эпидеми|вспыш|корь|компенсац|отоплен|отключ|перекр|задерж|арест|пожар|наводнен|водопровод|референдум|оштраф|выбор|расследован|закры|сокращ|подорож|тариф|зарплат|повыше|сниз|запрет|забастов|протест|отказ|увол|отставк|аннулир|кадастр|договор|перевоз|подвоз|автобус|пенси|законопроект|обруш|авари|взрыв|штраф|вакцин|госпитал|голосован|энерго|газ|ремонт|отмен|mita|escrocher|inund|carantin|focar|rujeol|compens|incalzir|intrerup|apeduct|retin|incendiu|inund|aleger|anchet|inchid|suspend|scump|tarif|salari|major|reduc|interzi|grev|protest|refuz|demisi|demit|anul|cadastr|contract|transport|autobuz|pensi|acciden|avar|amend|spital|vaccin|deconect|vot|repar)\p{L}*$/u;
 function thesisParts(text){
   const clean=text.trim().replace(/\r\n?/g,'\n');
   if(!clean)return [];
   const list=clean.split(/(?:^|\n)\s*(?:\d{1,3}[.)]|[-•*])\s*(?=\p{L})/u).map(s=>s.trim()).filter(Boolean);
   const blocks=(list.length>1?list:clean.split(/\n+/)).map(s=>s.trim()).filter(Boolean);
   const chunks=blocks.map(block=>block.split(/(?:\n+|(?<=[.!?])\s+)(?=[\p{L}\p{N}])/u).map(s=>s.trim()).filter(Boolean));
-  return [...chunks.map(ss=>ss[0]),...chunks.flatMap(ss=>ss.slice(1,2).filter(s=>s.length>=28))].slice(0,12);
+  const score=s=>(s.match(/\p{L}+/gu)||[]).filter(w=>thesisEvent.test(thesisNormalize(w))).length;
+  return [...chunks.map(ss=>ss[0]),...chunks.flatMap(ss=>ss.slice(1).filter(s=>s.length>=15)
+    .map((s,i)=>({s,i,score:score(s)})).sort((a,b)=>b.score-a.score||a.i-b.i)
+    .slice(0,ss.length>3?2:1).map(x=>x.s))].slice(0,12);
 }
 function thesisCandidates(part,stats){
   const all=[...part.matchAll(/[\p{L}][\p{L}\p{M}-]{1,}|\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?/gu)];
@@ -179,28 +185,32 @@ function thesisCandidates(part,stats){
     const number=/^\d/u.test(raw);
     const unit=number&&/^(?:ле(?:й|я|ев)|руб\p{L}*|доллар\p{L}*|тысяч\p{L}*|миллион\p{L}*|млрд|млн|семь\p{L}*|домохозяйств\p{L}*|человек|градус\p{L}*|км|lei|euro|mii|milioan\p{L}*|miliard\p{L}*|gospodari\p{L}*|persoan\p{L}*|procente)$/u.test(thesisNormalize(all[i+1]?.[0]||''));
     const percent=number&&/^\s*%/u.test(part.slice(m.index+raw.length));
-    const named=acronym||(/^\p{Lu}\p{Ll}/u.test(raw)&&(i>0||/^\p{Lu}/u.test(all[1]?.[0]||'')));
+    const proper=idx=>/^\p{Lu}\p{Ll}[\p{L}\p{M}-]*$/u.test(all[idx]?.[0]||'')&&!thesisStop.has(thesisNormalize(all[idx][0]));
+    const named=acronym||(proper(i)&&(i>0||proper(i+1)));
+    const fullName=proper(i)&&(proper(i-1)||proper(i+1));
     const verbish=/(?:[аеия]ла|[аеия]ли|[ия]ет|[ия]ют|[аеи]ться|eaza|easca|ește)$/u.test(key);
     const neighbor=[all[i-1]?.[0],all[i+1]?.[0]].some(s=>s&&/^\p{Lu}/u.test(s)&&!thesisStop.has(thesisNormalize(s)));
-    const score=(named?5:0)+(i<12?2:0)+(i===0?0.6:0)+(neighbor?0.5:0)+Math.min(key.length,12)/12-((stats.get(key)||1)-1)*.4+(acronym?1:0)-(verbish&&!named?1.7:0);
-    const anchor=!number&&/(?:компенсац|отоплен|отключ|перекр|задерж|арест|пожар|наводнен|водопровод|референдум|оштраф|выбор|расследован|compensat|incalzir|intrerup|apeduct|retinut|incendiu|inund|aleger|anchet)\p{L}*/u.test(key);
-    return {raw,key,i,named,number,unit,percent,score:score+(anchor?3:0)};
-  }).filter(t=>!thesisStop.has(t.key)&&(t.number?(t.unit||t.percent):(t.key.length>=3||t.named)));
+    const anchor=!number&&thesisEvent.test(key);
+    const score=(fullName?5:named?2.8:0)+(i<12?0.9:0)+(neighbor?0.6:0)+Math.min(key.length,12)/12
+      -((stats.get(key)||1)-1)*.35-(verbish&&!anchor&&!named?1.8:0)+(anchor?4:0);
+    return {raw,key,i,named,fullName,anchor,number,unit,percent,score};
+  }).filter(t=>!thesisStop.has(t.key)&&(!thesisNoise.test(t.key)||t.fullName)&&(t.number?(t.unit||t.percent):(t.key.length>=3||t.named)));
   if(!terms.length)return [];
   const seen=new Set();terms=terms.filter(t=>!seen.has(t.key)&&seen.add(t.key));
   const figures=terms.filter(t=>t.number);
-  const first=terms.filter(t=>!t.number).slice(0,28);
+  const first=terms.filter(t=>!t.number).slice(0,80);
   if(!first.length)return [];
   const ranked=[...first].sort((a,b)=>b.score-a.score||a.i-b.i);
-  const names=ranked.filter(t=>t.named), event=ranked.filter(t=>!t.named);
+  const names=ranked.filter(t=>t.named&&!t.anchor), event=ranked.filter(t=>!t.named||t.anchor);
   const join=arr=>[...new Set(arr)].sort((a,b)=>a.i-b.i).map(t=>t.raw).join(' ');
   const compact=names.length&&event.length?[...names.slice(0,2),...event.slice(0,2)]:ranked.slice(0,4);
-  const broad=names.length&&event.length?[names.find(t=>/^\p{Lu}{2,8}$/u.test(t.raw))||names[0],...event.slice(0,2)]:ranked.slice(0,3);
-  const other=names.length&&event.length>1?[...names.slice(0,2),...event.slice(1,3)]:first.slice(0,3);
+  const broad=names.length&&event.length?[...names.slice(0,names[0].fullName?2:1),...event.slice(0,2)]:ranked.slice(0,3);
+  const other=event.length>=2?event.slice(0,4):compact;
   const factual=figures.find(t=>!(/^(?:19|20)\d{2}$/u.test(t.raw)));
   const measure=factual?.unit?all[factual.i+1][0]:factual?.percent?'%':'';
   const factualQuery=factual&&compact.length>=2?join(compact.slice(0,3))+' '+factual.raw+(measure?' '+measure:''):'';
-  return [factualQuery||join(compact),join(broad),join(other)];
+  const primary=join(compact), shorter=join(broad), alternate=join(other);
+  return [...new Set([primary,factualQuery||shorter,shorter,alternate].filter(Boolean))];
 }
 function thesisQueries(text,wide=false){
   const parts=thesisParts(text),stats=new Map();
@@ -233,39 +243,84 @@ const corruption = /коррупц\p{L}*|воровств\p{L}*|махинац\p
 const budget = /бюджет\p{L}*|расход\p{L}*|финансир\p{L}*|buget\p{L}*|cheltu\p{L}*|finantar\p{L}*/u;
 const aid = /компенсац\p{L}*|compensa\p{L}*|ajutor la contor/u;
 const heat = /отоплен\p{L}*|энергоресурс\p{L}*|теплоэнерг\p{L}*|incalzir\p{L}*|energi\p{L}*|caldur\p{L}*/u;
-const rollout = /(?:^| )(?:820|617|692)(?: |$)|75 (?:000|тысяч|mii)/u;
 const criterion = /автомобил\p{L}*|машин\p{L}*|вклад\p{L}*|autoturism\p{L}*|masin\p{L}*|dobanz\p{L}*|depozit\p{L}*/u;
-const refus = /отказ\p{L}*|отклони\p{L}*|лишил\p{L}*|refuz\p{L}*|exclu\p{L}*|eligibil\p{L}*|2024|2025|2026|4 000|4 тысяч/u;
-const gasBill = /(?:газ\p{L}*|gaze?)(?: |$)/u;
+const refus = /отказ\p{L}*|отклони\p{L}*|лишил\p{L}*|refuz\p{L}*|exclu\p{L}*|eligibil\p{L}*|критери\p{L}*|criteri\p{L}*/u;
+const gasBill = /(?:^| )(?:газ(?:а|у|ом|е|ов|овый|овые|овых)?|gaze?|gazelor)(?: |$)/u;
 const bill = /(?:счет|сч[её]т|платежк|фактур|factur)\p{L}*/u;
-const billAnchor = /10 193|10193|12 279|12279|рышкан\p{L}*|riscani/u;
+const energyFunding = /ajutor la contor|компенсац\p{L}* (?:за отоплен\p{L}*|за энерг\p{L}*)|compensa\p{L}* (?:la|pentru) (?:energie|incalzir\p{L}*)/u;
+const church = /митрополи\p{L}*|святын\p{L}*|церк\p{L}*|храм\p{L}*|mitropoli\p{L}*|biseric\p{L}*|manastir\p{L}*/u;
+const churchLand = /кадастр\p{L}*|договор\p{L}*|судебн\p{L}* палат\p{L}*|право пользовани\p{L}*|памятник\p{L}*|cadastr\p{L}*|contract\p{L}*|curtea suprema|drept\p{L}* de folosinta|patrimoni\p{L}*/u;
+const moldovanChurch = /деренеу|dereneu|маркелл|marchel|бессарабск\p{L}* митрополи\p{L}*|молдавск\p{L}* митрополи\p{L}*|mitropoli\p{L}* (?:basarabiei|moldovei)/u;
 const topicProfiles = [
-  {id:'energyAid', match:t=>aid.test(t)&&(heat.test(t)||rollout.test(t))&&rollout.test(t), queries:['compensații la energie 617 mii 820 lei','компенсации за отопление 617 тысяч 820 леев']},
-  {id:'energyRefusal', match:t=>criterion.test(t)&&refus.test(t)&&(aid.test(t)||/14 (?:тысяч|mii)|4 (?:тысяч|000)/u.test(t)), queries:['refuz compensații mașini noi dobânzi bancare','отказ в компенсации новые автомобили проценты по вкладам']},
-  {id:'gasBill', match:t=>bill.test(t)&&(gasBill.test(t)||heat.test(t))&&billAnchor.test(t), queries:['factură gaze Rîșcani 10193 lei','счёт за газ 12 279 леев']},
-  {id:'energyFunding', match:t=>budget.test(t)&&/2 6 miliard|2 6 млрд/u.test(t)&&(aid.test(t)||/norvegi\p{L}*|норвеги\p{L}*|danemar\p{L}*|дани\p{L}*/u.test(t)), queries:['buget Ajutor la contor 2,6 miliarde Norvegia Danemarca','бюджет компенсаций за отопление 2,6 млрд Норвегия Дания']},
-  {id:'commute', match:t=>school.test(t)&&commute.test(t), queries:['transport școlar elevi sate Curtea de Conturi','школьные автобусы подвоз сельских школьников']},
-  {id:'labs', match:t=>school.test(t)&&lab.test(t), queries:['școli fără cabinete de biologie audit Curtea de Conturi','аудит школ кабинеты биологии химии физики']},
-  {id:'sanitation', match:t=>school.test(t)&&sanitation.test(t), queries:['școli fără autorizație sanitară Curtea de Conturi','школы без санитарного разрешения аудит']},
+  {id:'energyAid', match:t=>aid.test(t)&&(heat.test(t)||/ле(?:й|я|ев)|\blei\b|домохозяйств\p{L}*|gospodari\p{L}*|ajutor la contor/u.test(t))&&!(criterion.test(t)&&refus.test(t)&&!heat.test(t)), queries:['компенсации за отопление','compensații la energie']},
+  {id:'energyRefusal', match:t=>criterion.test(t)&&refus.test(t)&&aid.test(t), queries:['отказ в компенсации за отопление','refuz compensații la energie']},
+  {id:'gasBill', match:t=>bill.test(t)&&gasBill.test(t), queries:['счета за газ','facturi la gaze']},
+  {id:'heatingBill', match:t=>bill.test(t)&&heat.test(t)&&!gasBill.test(t), queries:['счета за отопление','facturi la încălzire']},
+  {id:'energyFunding', match:t=>budget.test(t)&&(energyFunding.test(t)||(aid.test(t)&&heat.test(t))), queries:['бюджет компенсаций за отопление','bugetul programului Ajutor la contor']},
+  {id:'churchLand', match:t=>church.test(t)&&churchLand.test(t), queries:['кадастр церквей Молдавская митрополия','cadastrul bisericilor Mitropolia Moldovei']},
+  {id:'churchDispute', match:t=>church.test(t)&&moldovanChurch.test(t)&&/конфликт\p{L}*|захват\p{L}*|переход\p{L}*|litigi\p{L}*|conflict\p{L}*|revendic\p{L}*|trecer\p{L}*/u.test(t), queries:['спор за храмы Бессарабская митрополия','litigiu biserici Mitropolia Basarabiei']},
+  {id:'commute', match:t=>school.test(t)&&commute.test(t), queries:['школьные автобусы подвоз школьников','transport școlar elevi sate']},
+  {id:'labs', match:t=>school.test(t)&&lab.test(t), queries:['школы без кабинетов биологии химии физики','școli fără laboratoare biologie chimie fizică']},
+  {id:'sanitation', match:t=>school.test(t)&&sanitation.test(t), queries:['школы без санитарного разрешения','școli fără autorizație sanitară']},
   {id:'closures', match:t=>closure.test(t), queries:['închiderea școlilor din sate optimizarea școlilor','закрытие сельских школ оптимизация школ']},
   {id:'educationBudget', match:t=>school.test(t)&&budget.test(t), queries:['cheltuieli buget educație finanțarea școlilor','бюджет образования расходы на школы']},
   {id:'pay', match:t=>mp.test(t)&&pay.test(t), queries:['salariile deputaților reforma salarizării','зарплаты депутатов реформа оплаты труда']},
   {id:'defenceCorruption', match:t=>army.test(t)&&corruption.test(t), queries:['corupție Ministerul Apărării anchetă','коррупция Минобороны расследование закупок']},
   {id:'defenceBudget', match:t=>army.test(t)&&(budget.test(t)||/(?:выдели\p{L}*|aloc\p{L}*) (?:peste |circa |aproximativ |около )?\d+(?: \d+)? (?:миллиард\p{L}*|миллион\p{L}*|miliard\p{L}*|milioan\p{L}*)/u.test(t)), queries:['bugetul apărării cheltuieli militare','военный бюджет расходы на оборону']}
 ];
-const queryProfile = query => topicProfiles.find(p=>p.queries.some(q=>topicText(q)===topicText(query)));
+const queryProfile = query => {
+  const t=topicText(query);
+  return topicProfiles.find(p=>p.queries.some(q=>t===topicText(q)||t.startsWith(topicText(q)+' ')));
+};
+const queryIn=(profile,ru)=>profile.queries.find(q=>/\p{Script=Cyrillic}/u.test(q)===ru);
+function topicalVariants(profile,clauses){
+  const numerics=['energyAid','gasBill','heatingBill','energyFunding','pay'].includes(profile.id);
+  if(!numerics&&profile.id!=='energyRefusal'&&profile.id!=='churchDispute')return [];
+  const out=[];
+  const compact=n=>n.replace(/[ \u00a0\u202f]/gu,'');
+  const billCity=profile.id==='gasBill'&&clauses.some(t=>/(?:^| )(?:рышкан\p{L}*|riscani)(?: |$)/u.test(topicText(t)));
+  const addPair=(ru,ro)=>{out.push(queryIn(profile,true)+' '+ru,queryIn(profile,false)+' '+ro);};
+  if(billCity)addPair('Рышканы','Rîșcani');
+  if(profile.id==='churchDispute'&&clauses.some(t=>/деренеу|dereneu/u.test(topicText(t))))addPair('Деренеу','Dereneu');
+  if(profile.id==='energyRefusal'){
+    if(clauses.some(t=>/автомобил|машин|autoturism|masin/u.test(topicText(t))))addPair('автомобили','mașini');
+    if(clauses.some(t=>/вклад|depozit|dobanz/u.test(topicText(t))))addPair('проценты по вкладам','dobânzi la depozite');
+  }
+  if(numerics){
+    const money=/(?:^|[^\p{L}\d])(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?)\s*(?:(?:de\s+)?(тысяч\p{L}*|млрд|млн|миллион\p{L}*|миллиард\p{L}*|mii|milioan\p{L}*|miliard\p{L}*)\s+)?(?:de\s+)?(лей|лея|леев|lei)(?!\p{L})/giu;
+    const amounts=clauses.flatMap(c=>[...c.matchAll(money)]);
+    // Counts and prices only refine a broad topic query; neither is mandatory.
+    const amountsForTopic=profile.id==='energyAid'?amounts.filter(m=>!m[2]):amounts;
+    for(const [,n,unit=''] of amountsForTopic.slice(0,2)){
+      const key=thesisNormalize(unit);
+      const scale=/тысяч|mii/u.test(key)?['тысяч','mii']:
+        /млрд|миллиард|miliard/u.test(key)?['млрд','miliarde']:
+        /млн|миллион|milioan/u.test(key)?['млн','milioane']:['',''];
+      const ru=[compact(n),scale[0],'леев'].filter(Boolean).join(' ');
+      const ro=[compact(n),scale[1],'lei'].filter(Boolean).join(' ');
+      addPair(ru,ro);
+    }
+    if(profile.id==='energyAid'){
+      const counts=/(?:^|[^\p{L}\d])(\d+(?:[ \u00a0\u202f]\d{3})*)\s*(тысяч\p{L}*|mii)?\s*(?:de\s+)?(?:сем(?:ь|ей|ьи|ьям)|домохозяйств\p{L}*|gospodări\p{L}*|gospodari\p{L}*|famili\p{L}*)(?!\p{L})/giu;
+      const count=clauses.flatMap(c=>[...c.matchAll(counts)])[0];
+      if(count)addPair(compact(count[1])+(count[2]?' тысяч':'')+' домохозяйств',compact(count[1])+(count[2]?' mii':'')+' gospodării');
+    }
+  }
+  return [...new Set(out)];
+}
 function automaticThesisQueries(text,wide=false){
   const cap=wide?18:12;
   const blocks=text.trim().split(/(?:^|\n)\s*(?:\d{1,3}[.)]|[-•*])\s*(?=[\p{L}\p{N}])/u).filter(x=>x.trim());
   const matched=new Map(), uncovered=[];
   for(const block of blocks){
     const clauses=block.split(/(?:[!?;]|\.(?!\d))\s+(?=[\p{L}\p{N}])|\n+/u)
-      .map(x=>x.trim()).filter(x=>x.length>=24);
+      .map(x=>x.trim()).filter(x=>(x.match(/\p{L}+/gu)||[]).length>=2);
     for(const clause of clauses.length?clauses:[block]){
       let used=false;
       const t=topicText(clause);
       for(const p of topicProfiles)if(p.match(t)){
-        matched.set(p.id,(matched.get(p.id)||0)+1);
+        if(!matched.has(p.id))matched.set(p.id,[]);
+        matched.get(p.id).push(clause);
         used=true;
       }
       if(!used)uncovered.push(clause);
@@ -278,11 +333,15 @@ function automaticThesisQueries(text,wide=false){
       .filter(w=>!/^(?:тысяч\p{L}*|млн|млрд|мии|mii|человек|семь\p{L}*|доля|покрыти\p{L}*|покрыва\p{L}*|счет\p{L}*|домохозя\p{L}*|лей|лея|леев|lei|процент\p{L}*|размер\p{L}*|сумм\p{L}*)$/u.test(w));
     return new Set(words.filter(w=>!/^(?:pas|чиновник\p{L}*|народ\p{L}*|дед|мороз|государств\p{L}*)$/u.test(w))).size>=2;
   }):[];
-  const first=ordered.map(p=>p.queries[0]), second=ordered.map(p=>p.queries[1]);
-  return [...new Set([...first,...generic.slice(0,Math.max(0,Math.min(2,cap-first.length))),...second,...generic])].slice(0,cap);
+  const first=ordered.map(p=>queryIn(p,true)), second=ordered.map(p=>queryIn(p,false));
+  const variants=ordered.map(p=>topicalVariants(p,matched.get(p.id)));
+  const extra=[];
+  for(let i=0;i<Math.max(0,...variants.map(v=>v.length));i++)for(const v of variants)if(v[i])extra.push(v[i]);
+  // One short query per subject first, then complete both languages before refinements.
+  return [...new Set([...first,...generic.slice(0,Math.min(2,Math.max(1,cap-first.length-second.length))),...second,...extra,...generic])].slice(0,cap);
 }
 function publicationExcerpt(item){
-  return String(item.text||'').split(/(?:^|\n)\s*(?:#+\s*)?(?:Comments?|Комментарии|Comentarii|Related (?:posts|links)|Похожие публикации)\b/iu)[0];
+  return String(item.text||'').split(/(?:^|\n)\s*(?:#+\s*)?(?:Comments?|Комментарии|Comentarii|Related (?:posts|links)|Похожие публикации)(?![\p{L}\p{N}_])/iu)[0];
 }
 function focusedFacebookRelevance(item,query){
   const profile=queryProfile(query);
@@ -300,7 +359,7 @@ function focusedFacebookRelevance(item,query){
   if(['educationBudget','defenceBudget'].includes(profile.id)){
     if(foreignHeadline||!/moldov\p{L}*|молдов\p{L}*|молдав\p{L}*|chisinau|кишинев\p{L}*/u.test(title+' '+body))return null;
   }
-  return {strong,rank:strong?10:7,topic:({energyAid:'Компенсации за отопление',energyRefusal:'Отказы в компенсации',gasBill:'Счета за газ',energyFunding:'Бюджет программы',commute:'Школьный подвоз',labs:'Кабинеты и лаборатории',sanitation:'Санитарные разрешения',closures:'Закрытие школ',educationBudget:'Бюджет образования',pay:'Зарплаты депутатов',defenceCorruption:'Расследование в Минобороны',defenceBudget:'Бюджет обороны'})[profile.id]};
+  return {strong,rank:strong?10:7,topic:({energyAid:'Компенсации за отопление',energyRefusal:'Отказы в компенсации',gasBill:'Счета за газ',heatingBill:'Счета за отопление',energyFunding:'Бюджет программы',churchLand:'Права на церкви',churchDispute:'Спор за храмы',commute:'Школьный подвоз',labs:'Кабинеты и лаборатории',sanitation:'Санитарные разрешения',closures:'Закрытие школ',educationBudget:'Бюджет образования',pay:'Зарплаты депутатов',defenceCorruption:'Расследование в Минобороны',defenceBudget:'Бюджет обороны'})[profile.id]};
 }
 
 function thesisMode(text){
