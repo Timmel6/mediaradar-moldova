@@ -2,12 +2,14 @@ const THEME = 14039292;
 const PERIODS = new Set(["last24h","last7d","last30d"]);
 const HOSTS = new Set(["facebook.com","www.facebook.com","m.facebook.com","mbasic.facebook.com"]);
 
+/** @param {string} query @param {string | {from:string,to:string,timezone:string}} period @param {number} limit */
 export function argumentsFor(query, period = "last24h", limit = 30) {
   if (typeof query !== "string" || !query.trim() || query.length > 300)
     throw new Error("Запрос должен содержать от 1 до 300 символов.");
-  if (!PERIODS.has(period) && !(period && typeof period === "object" &&
-    period.timezone === "Etc/UTC" && [period.from,period.to].every(v => /^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d$/.test(v))))
-    throw new Error("Недопустимый период.");
+  const goodPeriod = typeof period === "string" ? PERIODS.has(period) :
+    period != null && period.timezone === "Etc/UTC" &&
+    [period.from,period.to].every(v => typeof v === "string" && /^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d$/.test(v));
+  if (!goodPeriod) throw new Error("Недопустимый период.");
   if (!Number.isInteger(limit) || limit < 1 || limit > 150) throw new Error("Лимит: 1–150.");
   return {
     theme_id: THEME, period, query: query.trim(),
