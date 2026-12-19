@@ -1,3 +1,5 @@
+import {voisRoute} from "./vois-route.mjs";
+
 const CHANNELS = [
   "newsmakerlive",
   "ro_newsmakerlive",
@@ -199,6 +201,7 @@ async function searchSocial(query, source, env, period) {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/brand-search") return voisRoute(request, env);
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: HEADERS
@@ -285,3 +288,4 @@ export default {
     }
   }
 };
+
