@@ -36,7 +36,7 @@ test("Vois UI contacts fixed server, requires team code, enables Excel, does not
   const c=calls.find(c=>c.url.pathname==="/brand-search");
   assert.equal(c.params.headers.Authorization,"Bearer "+"A".repeat(43));
   assert.equal(JSON.parse(c.params.body).query,"депутаты 101 61");
-  assert.match(get("status").textContent,/Brand Analytics: 1 постов/);
+  assert.match(get("status").textContent,/Дополнительный поиск: 1 постов/);
   assert.equal(get("export").disabled,false);
   assert.ok([...storage.values()].every(s=>!s.includes("/posts/555")&&!s.includes("A".repeat(43))));
 });
